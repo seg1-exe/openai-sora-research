@@ -1,65 +1,65 @@
-## Week-end avec Drake et des amis de fac.
+## Weekend with Drake and college friends
 
-### Transcription audio
+### Audio transcription
 ```
-Petit rêve là, je suis avec les gars de la fac, Max, Nathan, Yass et tout. Et en plus, je sais pas pourquoi, y a Drake. Mais genre là, Drake en légende comme ça, pose avec nous, mais genre chill quoi. Et genre il passe le week-end avec nous, genre c'est prévu. Et du coup on fait plein de trucs et tout et à un moment genre je lui fais écouter de la musique, genre je lui fais écouter du Naps et tout. Et il kiffe et tout, c'est trop trop trop drôle.
-``` 
+Small dream here, I'm with my college friends, Max, Nathan, Yass and everyone. And on top of that, I don't know why, Drake is there. But like, Drake as a legend, chilling with us, totally relaxed. And like he's spending the weekend with us, like it's planned. So we do all kinds of stuff and at some point I play him some music, like I play him some Naps and everything. And he loves it, it's so so so funny.
+```
 
 
-### 1. Résumé visuel
+### 1. Visual summary
 
-Un groupe de potes de fac passe un week-end ensemble dans une ambiance détendue et drôle.
-Au milieu du groupe, Drake est là comme si c’était totalement normal, posé, souriant, intégré au crew.
-Moment clé : tu lui fais écouter du rap français, il kiffe, tout le monde rigole, ambiance absurde mais chaleureuse.
+A group of college friends spends a weekend together in a relaxed and funny atmosphere.
+In the middle of the group, Drake is there as if it were completely normal, chilled, smiling, part of the crew.
+Key moment: someone plays French rap for him, he loves it, everyone laughs, absurd but warm atmosphere.
 
-### 2. Fiche scène
+### 2. Scene sheet
 
-**Sujet principal**
+**Main subject**
 
-Un groupe de jeunes potes de fac en week-end avec Drake.
+A group of young college friends on a weekend with Drake.
 
-**Décor**
+**Setting**
 
-Appartement étudiant ou maison de week-end, ambiance simple, désordonnée, chaleureuse, fin d’après-midi ou soirée.
+Student apartment or weekend house, simple, messy, warm atmosphere, late afternoon or evening.
 
 **Action**
 
-Le groupe traîne ensemble, rigole, discute, puis quelqu’un fait écouter du son à Drake sur une enceinte ou un téléphone. Drake réagit avec surprise et enthousiasme.
+The group hangs out together, laughs, talks, then someone plays music for Drake on a speaker or phone. Drake reacts with surprise and enthusiasm.
 
-**Élément fort**
+**Key element**
 
-Le contraste absurde entre une bande de potes totalement normale et la présence ultra naturelle de Drake parmi eux.
+The absurd contrast between a totally normal group of friends and Drake's ultra-natural presence among them.
 
-**Ambiance**
+**Mood**
 
-Chill, drôle, amicale, légère, un peu surréaliste mais crédible.
+Chill, funny, friendly, light, slightly surreal but believable.
 
-**Style visuel**
+**Visual style**
 
-Réalisme cinématographique, comédie douce, vibe chaleureuse de souvenir de week-end.
+Cinematic realism, gentle comedy, warm weekend memory vibe.
 
-**Caméra**
+**Camera**
 
-Plans à l’épaule légers, travelling lent dans le salon, alternance de plans de groupe et de gros plans sur les réactions.
+Light handheld shots, slow tracking through the living room, alternating between group shots and close-ups on reactions.
 
-**Lumière**
+**Lighting**
 
-Lumière chaude de fin de journée ou lampes d’intérieur, tons dorés, intimes.
+Warm late-afternoon sunlight or indoor lamps, golden tones, intimate.
 
 **Palette**
 
-Beige, brun, orange chaud, denim, noir, lumière dorée.
+Beige, brown, warm orange, denim, black, golden light.
 
 **Audio**
 
-Rires, discussions de fond, musique qui sort d’une enceinte Bluetooth, ambiance de coloc ou de maison entre potes.
+Laughter, background conversation, music coming from a Bluetooth speaker, flatmate or house-party atmosphere.
 
-### 3. Prompt Sora simple
+### 3. Simple Sora prompt
 ```
 A cinematic dream scene of a group of college friends hanging out together during a relaxed weekend in a student apartment. Drake is casually with them, smiling and acting like part of the friend group. Everyone is joking, talking, and chilling on couches in a warm, messy apartment. One friend plays French rap music for Drake on a speaker, and Drake laughs and genuinely enjoys it. Funny, surreal but natural mood. Handheld camera, warm indoor lighting, relaxed pacing, intimate group shots, soft background chatter and laughter.
 ```
 
-### 4. Prompt Sora cinématographique
+### 4. Cinematic Sora prompt
 
 ```
 A dreamlike but realistic cinematic scene inside a cozy student apartment during a weekend with friends. The video opens with a clear medium close-up of Drake, instantly recognizable, sitting casually in the middle of a small group of college-aged friends in a warm, slightly messy living room. Drake has a neatly groomed beard, distinctive hairstyle, subtle luxury streetwear, chains, and a calm confident smile. He is clearly the visual focus of the scene.
@@ -77,88 +77,88 @@ Audio: casual overlapping conversation, laughter, soft room tone, Bluetooth spea
 Keep the scene coherent, intimate, playful, and visually authentic.
 ```
 
-### 5. Version storyboard en 3 plans
+### 5. 3-shot storyboard
 
-**Plan 1 — arrivée absurde mais naturelle**
+**Shot 1 — absurd but natural arrival**
 
-Un groupe de potes de fac traîne dans un appartement en week-end.
-La caméra révèle peu à peu que Drake est là avec eux, posé sur le canapé, totalement intégré.
-Ambiance immédiate : personne ne trouve ça bizarre, ce qui rend la scène drôle.
+A group of college friends hangs out in an apartment over the weekend.
+The camera gradually reveals that Drake is there with them, sitting on the couch, completely integrated.
+Immediate atmosphere: nobody finds it weird, which is what makes the scene funny.
 
-**Plan 2 — vie de groupe chill**
+**Shot 2 — chill group life**
 
-Le groupe discute, rigole, bouge dans l’appart, partage des moments banals comme si c’était un week-end normal entre amis.
-Drake participe naturellement, sourit, échange avec tout le monde, ambiance très organique.
-Caméra mobile, intime, vivante.
+The group talks, laughs, moves around the apartment, shares mundane moments as if it were a normal weekend with friends.
+Drake participates naturally, smiles, chats with everyone, very organic atmosphere.
+Mobile, intimate, lively camera.
 
-**Plan 3 — la musique**
+**Shot 3 — the music**
 
-Tu lui fais écouter du rap français sur une enceinte ou un téléphone.
-Drake écoute, commence à kiffer, rigole, valide le son, et tout le groupe explose de rire devant l’absurdité géniale de la situation.
-Clôture sur une sensation de complicité et d’euphorie légère.
+Someone plays French rap for Drake on a speaker or phone.
+Drake listens, starts loving it, laughs, approves the track, and the whole group bursts out laughing at the brilliantly absurd situation.
+Closes on a feeling of closeness and light euphoria.
 
-Retours : Les gardes-fou m'empêchent de générer le visage de Drake donc la vidéo n'est pas aussi drôle que le rêve.
+Notes: The safety guardrails prevent generating Drake's face, so the video is not as funny as the dream.
 
 
-## Sortie aux États-Unis
+## Road trip across the United States
 
-### Transcription audio
-``` 
-Je suis aux États-Unis avec Tom, Iliès, Maxime, Merson, Léo et Arthur. Et genre en fait, on est dans des endroits trop bizarres. On voit des trucs trop bizarres à chaque fois, tout le temps quand on marche et tout. Et du coup là, on vient de se faire agresser. Tom, il a pris un coup de couteau au visage. Et du coup, ils nous ont demandé nos portefeuilles, nos chaussures. Voilà.
+### Audio transcription
+```
+I'm in the United States with Tom, Ilies, Maxime, Merson, Leo and Arthur. And like, we're in really weird places. We keep seeing really weird stuff, all the time as we're walking around. And so we just got mugged. Tom got stabbed in the face. And they asked us for our wallets, our shoes. That's it.
 ```
 
-### 1. Résumé visuel en 3 lignes
+### 1. 3-line visual summary
 
-Un groupe de jeunes amis marche dans des rues américaines étranges, traversant des lieux visuellement déformés et inquiétants.
-L’atmosphère est instable, presque irréelle, avec des détails bizarres partout autour d’eux.
-La scène bascule lorsqu’ils viennent d’être agressés et se retrouvent choqués, dépouillés, avec Tom blessé au visage.
+A group of young friends walks through strange American streets, crossing visually distorted and unsettling places.
+The atmosphere is unstable, almost unreal, with bizarre details everywhere around them.
+The scene shifts when they have just been mugged and find themselves in shock, stripped of their belongings, with Tom injured on his face.
 
-### 2. Fiche scène
+### 2. Scene sheet
 
-**Sujet**
+**Subject**
 
-Un groupe de six amis marchant ensemble dans une ville américaine étrange après une agression.
+A group of six friends walking together through a strange American city after a mugging.
 
-**Décor**
+**Setting**
 
-Rues américaines nocturnes ou de fin de journée, quartiers urbains déformés, enseignes inhabituelles, architectures bizarres, coins de rue inquiétants, sensation de déréalisation.
+Nocturnal or late-day American streets, distorted urban neighborhoods, unusual signs, bizarre architecture, unsettling street corners, sense of derealization.
 
 **Action**
 
-Le groupe avance à pied, observe des choses étranges tout autour, puis se retrouve juste après une agression. Ils sont arrêtés, choqués, et les agresseurs leur prennent leurs portefeuilles et leurs chaussures.
+The group walks, observes strange things all around them, then finds themselves right after a mugging. They are frozen, in shock, and the attackers take their wallets and shoes.
 
 **Transformation**
 
-Les lieux traversés paraissent de plus en plus anormaux et instables, comme si la ville elle-même devenait absurde et menaçante.
+The places they pass through appear increasingly abnormal and unstable, as if the city itself is becoming absurd and threatening.
 
-**Ambiance**
+**Mood**
 
-Inquiétante, surréaliste, tendue, désorientante, brutale.
+Unsettling, surrealist, tense, disorienting, brutal.
 
-**Caméra**
+**Camera**
 
-Caméra portée nerveuse, plans de groupe en marche, panoramiques rapides sur les éléments bizarres, puis resserrement en plans rapprochés après l’agression.
+Nervous handheld camera, tracking group shots on the move, quick pans toward strange visual details, then tighter close-ups after the mugging.
 
-**Lumière**
+**Lighting**
 
-Néons froids, lampadaires urbains, contrastes d’ombre, lumière sale de rue, reflets métalliques.
+Cold neon signs, urban streetlights, shadow contrasts, dirty street light, metallic reflections.
 
 **Palette**
 
-Bleu froid, jaune sodium, gris béton, rouge sombre, vert néon.
+Cold blue, sodium yellow, concrete grey, dark red, neon green.
 
 **Audio**
 
-Bruits de circulation lointaine, pas rapides sur le bitume, souffle stressé, voix tendues, ambiance urbaine nocturne, silence choqué après l’agression.
+Distant traffic noise, quick footsteps on asphalt, stressed breathing, tense voices, nocturnal urban atmosphere, shocked silence after the mugging.
 
 
-### 3. Prompt Sora simple
+### 3. Simple Sora prompt
 
 ```
 A surreal cinematic scene of a group of young friends walking through strange urban streets in the United States at night. The city feels distorted and unsettling, with bizarre signs, unusual buildings, and eerie details everywhere they look. The group suddenly stops after being robbed in the street, shocked and disoriented, while one friend has a visible injury on his face. The attackers take their wallets and shoes. Tense, dreamlike, unsettling mood. Handheld camera, cold neon lighting, urban night ambience, nervous pacing.
 ```
 
-### 4. Prompt Sora cinématographique
+### 4. Cinematic Sora prompt
 
 ```
 A dreamlike but realistic cinematic scene set in a strange American city at night. A group of young male friends walks together through unsettling urban streets filled with bizarre visual details: distorted storefronts, flickering neon signs, empty intersections, unusual buildings, and uncanny background figures. Everything feels slightly wrong, as if the city is shifting into a surreal nightmare.
@@ -175,82 +175,82 @@ Keep the scene coherent, unsettling, and visually intense.
 ```
 
 
-### 5. Storyboard en 3 plans
-**Plan 1 — marche dans la ville étrange**
+### 5. 3-shot storyboard
+**Shot 1 — walking through the strange city**
 
-Le groupe d’amis marche ensemble dans une rue américaine nocturne.
-Autour d’eux, la ville paraît anormale : enseignes étranges, architecture bizarre, détails visuels dérangeants.
-La caméra suit le groupe en avançant avec eux.
+The group of friends walks together through a nocturnal American street.
+Around them, the city looks abnormal: strange signs, bizarre architecture, disturbing visual details.
+The camera follows the group as it moves forward.
 
-**Plan 2 — montée de tension**
+**Shot 2 — rising tension**
 
-Ils continuent à marcher et remarquent de plus en plus de choses inquiétantes.
-L’ambiance devient plus lourde, la caméra se fait plus nerveuse, les regards deviennent plus tendus.
-La ville semble presque vivante ou déformée.
+They keep walking and notice more and more unsettling things.
+The atmosphere grows heavier, the camera becomes more nervous, the looks more tense.
+The city seems almost alive or distorted.
 
-**Plan 3 — après l’agression**
+**Shot 3 — after the mugging**
 
-Coupe sur l’instant juste après l’agression.
-Le groupe est figé sous les lampadaires, choqué, dépouillé, et Tom a une blessure visible au visage.
-Le silence, la tension et la sidération dominent la fin de la scène.
+Cut to the moment right after the mugging.
+The group is frozen under the streetlights, shocked, stripped, and Tom has a visible wound on his face.
+Silence, tension, and shock dominate the end of the scene.
 
-## Jeux Olympiques d'hiver 
+## Winter Olympics
 
-### Transcription audio
+### Audio transcription
 ```
-J'ai fait un rêve, en fait les JO sont en France et du coup j'y suis, mais dans l'orga je crois. Et genre en gros, premier truc, c'est des voitures, des genres de Formule 1, mais en gros elles ont une pince à l'avant qui leur permet de faire des trucs stylés, genre de se retourner, plein de trucs et tout. Après c'était du skate, mais un skate un peu différent aussi, et après c'était du ski, mais du ski différent aussi. En fait j'ai tout réinventé dans ma tête les sports d'hiver... et pourquoi il y avait la voiture dans les sports d'hiver, je sais pas... mais c'était bien. Et le ski c'est celui que j'ai regardé le plus longtemps je crois, et genre à un moment en gros il y a une piste et en fait ça descend, descend, descend, et si tu prends pas la descente à fond, bah la remontée elle est impossible. Et en fait il y a des gens qui allaient tomber et genre le champion olympique, je sais pas pourquoi il y avait du monde sur la piste alors que c'était les jeux olympiques quoi. Et du coup on a dû mettre les skis sur la tête, mais c'est pas vraiment des skis en fait, genre c'est trop bizarre, on aurait dit une chaise, mais après c'était des skis, fin trop bizarre.
+I had a dream, the Olympics are in France and so I'm there, but I think I'm part of the organization. And basically, first thing, there are cars, like Formula 1 cars, but they have a claw at the front that lets them do cool stuff, like flip over, all kinds of things. Then there was skateboarding, but a slightly different kind of skate, and then skiing, but different skiing too. I basically reinvented all the winter sports in my head... and why there was a car in winter sports, I don't know... but it was great. And skiing is the one I watched the longest I think, and at some point there's a slope and it just goes down, down, down, and if you don't take the descent at full speed, the climb back up is impossible. And there were people who were about to fall and the Olympic champion, I don't know why there were people on the slope when it was the Olympic Games. And so we had to put skis on our heads, but they're not really skis actually, it's so weird, they looked like a chair, but then they were skis, it's just too weird.
 ```
 
-### 1. Résumé visuel en 3 lignes
+### 1. 3-line visual summary
 
-Pendant des Jeux olympiques d’hiver réinventés en France, des épreuves absurdes et spectaculaires mélangent sports mécaniques, skate et ski.
-Des véhicules proches de Formule 1 avec des pinces à l’avant réalisent des figures impossibles, puis les disciplines deviennent de plus en plus étranges.
-Le moment central se déroule sur une piste de ski vertigineuse où la descente doit être prise à pleine vitesse, tandis que les concurrents portent sur la tête des skis-chaises bizarres.
+During a reinvented Winter Olympics in France, absurd and spectacular events blend motorsport, skate, and skiing.
+Vehicles resembling Formula 1 cars with claws at the front perform impossible tricks, then the disciplines become increasingly strange.
+The central moment takes place on a vertiginous ski slope where the descent must be taken at full speed, while competitors carry bizarre chair-like skis on their heads.
 
-### 2. Fiche scène
+### 2. Scene sheet
 
-**Sujet**
+**Subject**
 
-Des Jeux olympiques d’hiver réinventés, avec des disciplines hybrides et absurdes, vus depuis l’intérieur de l’organisation.
+Reinvented Winter Olympics with hybrid and absurd disciplines, seen from inside the organization.
 
-**Décor**
+**Setting**
 
-Site olympique en France, stades de neige, pistes spectaculaires, architecture moderne, zones de compétition futuristes, foule, écrans géants, montagnes enneigées.
+Olympic venue in France, snow stadiums, spectacular slopes, modern architecture, futuristic competition zones, crowd, giant screens, snowy mountains.
 
 **Action**
 
-Les épreuves s’enchaînent : voitures de type Formule 1 équipées de pinces à l’avant faisant des figures, skate revisité, ski transformé. Le moment principal montre une piste très pentue où la descente doit être prise à pleine vitesse sous peine de ne pas pouvoir remonter. Des compétiteurs et même des personnes présentes sur la piste créent du chaos, tandis que les athlètes portent d’étranges skis ressemblant d’abord à des chaises.
+Events follow one another: Formula 1-style cars equipped with front claws perform tricks, redesigned skate, transformed skiing. The main moment shows a very steep slope where the descent must be taken at full speed or the climb back up becomes impossible. Competitors and even bystanders on the slope create chaos, while athletes wear strange skis that first resemble chairs.
 
 **Transformation**
 
-Les sports d’hiver classiques deviennent des versions hybrides, futuristes et déformées. Les skis eux-mêmes changent d’apparence, entre chaise et équipement sportif.
+Classic winter sports become hybrid, futuristic, and distorted versions. The skis themselves change appearance, between chair and sports equipment.
 
-**Ambiance**
+**Mood**
 
-Spectaculaire, absurde, futuriste, euphorique, étrange, compétitive.
+Spectacular, absurd, futuristic, euphoric, strange, competitive.
 
-**Caméra**
+**Camera**
 
-Plans larges de cérémonie sportive, travellings rapides sur les véhicules, caméra immersive au bord des pistes, vues aériennes sur la pente, ralentis au moment des quasi-chutes.
+Wide shots of the sports ceremony, fast tracking shots on vehicles, immersive camera at the side of the slopes, aerial views of the slope, slow motion on near-falls.
 
-**Lumière**
+**Lighting**
 
-Lumière froide de montagne, reflets sur la neige, spots de stade, écrans LED, ciel clair ou légèrement bleuté.
+Cold mountain light, reflections on snow, stadium spotlights, LED screens, clear or slightly blue sky.
 
 **Palette**
 
-Blanc neige, bleu glacé, argent métallique, rouge sportif, noir carbone, reflets néon.
+Snow white, icy blue, metallic silver, sporting red, carbon black, neon reflections.
 
 **Audio**
-Rumeur de foule, annonces de stade, bruit mécanique des voitures, frottement sur neige, vent, réactions collectives, ambiance d’événement sportif mondial.
+Crowd noise, stadium announcements, mechanical car sounds, friction on snow, wind, collective reactions, global sporting event atmosphere.
 
-### 3. Prompt Sora simple
+### 3. Simple Sora prompt
 
 ```
 A surreal cinematic scene set during a reinvented Winter Olympics in France. Futuristic snow sports are being performed in a large Olympic venue: Formula 1-style cars with mechanical claws at the front flip and perform impossible tricks on ice, while strange redesigned skate and ski events unfold. The main focus is a dramatic ski slope that drops steeply downward, where athletes must take the descent at full speed or they cannot make the climb back up. The competitors wear bizarre ski equipment that first looks like chairs and then functions like skis. Spectacular, absurd, futuristic mood. Wide stadium shots, aerial views, fast motion, cold mountain light, crowd noise, Olympic atmosphere.
 ```
 
-### 4. Prompt Sora cinématographique
+### 4. Cinematic Sora prompt
 
 ```
 A dreamlike but realistic cinematic scene set during a strange reimagined Winter Olympics in France. The Olympic venue is built in a snowy mountain landscape with futuristic architecture, huge screens, stadium lights, packed crowds, and dramatic competition zones. Each event looks like a surreal reinvention of winter sports: Formula 1-style cars race across snow and ice, each one equipped with a mechanical claw on the front that lets the vehicle flip, pivot, and perform impossible acrobatic maneuvers. Nearby, an altered version of skateboarding takes place on icy terrain, followed by bizarre skiing events unlike any real Olympic sport.
@@ -266,22 +266,22 @@ Audio: roaring crowd, stadium announcements, mechanical racing sounds, wind over
 Keep the scene coherent, spectacular, strange, and visually inventive.
 ```
 
-### 5. Storyboard en 3 plans
+### 5. 3-shot storyboard
 
-**Plan 1 — ouverture sur les JO réinventés**
+**Shot 1 — opening on the reinvented Olympics**
 
-Vue large sur des Jeux olympiques d’hiver futuristes en France.
-Le site olympique mélange montagne enneigée, infrastructures modernes et foule immense.
-Des voitures de type Formule 1 avec des pinces à l’avant réalisent des figures spectaculaires sur la neige.
+Wide shot of a futuristic Winter Olympics in France.
+The Olympic venue mixes snowy mountains, modern infrastructure, and an immense crowd.
+Formula 1-style cars with claws at the front perform spectacular tricks on the snow.
 
-**Plan 2 — enchaînement des sports déformés**
+**Shot 2 — sequence of distorted sports**
 
-La compétition continue avec des versions étranges du skate et du ski.
-Chaque discipline semble familière mais transformée en sport absurde et nouveau.
-L’ambiance est euphorique, inventive et légèrement chaotique.
+The competition continues with strange versions of skate and skiing.
+Each discipline looks familiar but transformed into an absurd new sport.
+The atmosphere is euphoric, inventive, and slightly chaotic.
 
-**Plan 3 — la piste de ski impossible**
+**Shot 3 — the impossible ski slope**
 
-La caméra révèle une piste de ski extrêmement pentue qui plonge brutalement.
-Les compétiteurs doivent prendre la descente à pleine vitesse pendant que des personnes se trouvent trop près de la piste.
-Au moment le plus étrange, les athlètes placent sur leur tête des objets qui ressemblent à des chaises avant de devenir des skis dans la logique du rêve.
+The camera reveals an extremely steep ski slope that drops sharply.
+Competitors must take the descent at full speed while people stand too close to the slope.
+At the strangest moment, athletes place objects resembling chairs on their heads before they become skis in the logic of the dream.

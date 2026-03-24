@@ -1,157 +1,157 @@
-# Méthodologie de production des vidéos Sora 2 à partir d’images de référence
+# Methodology for producing Sora 2 videos from reference images
 
-## Contexte
+## Context
 
-Pour produire ces vidéos, nous avons utilisé **des images de référence trouvées sur Pinterest** comme point de départ visuel.  
-L’objectif n’était pas de recréer une scène totalement nouvelle, mais de **préserver l’identité forte de chaque image** tout en y ajoutant un mouvement précis, lent et cohérent avec son atmosphère.
+To produce these videos, we used **reference images found on Pinterest** as our visual starting point.
+The goal was not to recreate an entirely new scene, but to **preserve the strong identity of each image** while adding precise, slow movement that is consistent with its atmosphere.
 
-Cette méthode a été pensée pour obtenir des résultats **surréalistes, lisibles et contrôlés** dans Sora 2, sans perdre la composition, l’étrangeté ou la poésie des images d’origine.
-
----
-
-## Principe général
-
-La logique employée a été la suivante :
-
-1. **Sélectionner une image forte visuellement**  
-   Les images choisies sur Pinterest avaient déjà une identité marquée : ambiance étrange, composition claire, palette cohérente, sujet central fort.
-
-2. **Identifier ce qui doit absolument rester stable**  
-   Avant d’écrire un prompt, nous avons déterminé :
-   - la composition à conserver
-   - l’atmosphère à préserver
-   - le point de vue caméra
-   - les éléments qui doivent rester fixes
-   - les seuls éléments à animer
-
-3. **Définir un mouvement minimal mais expressif**  
-   Au lieu de demander une animation complexe, nous avons privilégié :
-   - des déplacements lents
-   - des micro-mouvements crédibles
-   - une caméra fixe ou presque fixe
-   - une évolution simple, lisible, hypnotique
-
-4. **Écrire un prompt très contraint**  
-   Chaque prompt précise :
-   - ce que Sora doit conserver
-   - ce qui doit bouger
-   - comment cela doit bouger
-   - ce qu’il ne faut surtout pas ajouter ou transformer
-
-5. **Itérer par renforcement du prompt**  
-   Quand un résultat n’était pas assez fort, nous n’avons pas changé toute l’idée ; nous avons seulement renforcé certains axes :
-   - plus de glitch
-   - mouvement plus lent
-   - caméra plus fixe
-   - séparation plus nette entre deux univers
-   - comportement plus naturel d’un sujet
+This approach was designed to achieve **surrealist, readable, and controlled results** in Sora 2, without losing the composition, strangeness, or poetry of the original images.
 
 ---
 
-## Étapes détaillées
+## General principle
 
-## 1. Choix des images de référence
+The logic we followed was:
 
-Nous avons choisi sur Pinterest des images qui possédaient déjà au moins l’un de ces critères :
+1. **Select a visually strong image**
+   The images chosen on Pinterest already had a distinctive identity: strange atmosphere, clear composition, consistent palette, strong central subject.
 
-- une image immédiatement lisible
-- une atmosphère singulière
-- une idée visuelle forte
-- une composition simple à préserver
-- un contraste entre normalité et étrangeté
+2. **Identify what must absolutely remain stable**
+   Before writing a prompt, we determined:
+   - the composition to preserve
+   - the atmosphere to maintain
+   - the camera point of view
+   - the elements that must stay fixed
+   - the only elements to animate
 
-Exemples rencontrés dans notre travail :
-- animaux ou poissons dans des contextes impossibles
-- paysages ou architectures déformés
-- scènes froides, liminales, médicales ou hivernales
-- ambiances glitchées ou photographiquement instables
+3. **Define minimal but expressive movement**
+   Instead of requesting complex animation, we favored:
+   - slow displacements
+   - credible micro-movements
+   - a fixed or near-fixed camera
+   - simple, readable, hypnotic evolution
 
----
+4. **Write a highly constrained prompt**
+   Each prompt specifies:
+   - what Sora must preserve
+   - what should move
+   - how it should move
+   - what must not be added or transformed
 
-## 2. Analyse de chaque image avant écriture du prompt
-
-Pour chaque image, nous avons découpé l’analyse en 5 questions :
-
-### a. Quel est le sujet principal ?
-Exemples :
-- un banc de poissons
-- des ordinateurs dans la neige
-- des méduses dans une forêt
-- une route déformée
-- un ciel glitché
-
-### b. Quelle est l’atmosphère dominante ?
-Exemples :
-- étrange
-- froide
-- surréaliste
-- calme
-- inquiétante
-- onirique
-- liminale
-
-### c. Quel est le mouvement idéal ?
-Nous avons presque toujours choisi un mouvement :
-- lent
-- répétitif
-- naturel dans son rythme
-- compatible avec l’image fixe de départ
-
-### d. Que faut-il absolument garder ?
-Exemples :
-- le cadrage d’origine
-- la lumière
-- la géométrie
-- le caractère photographique
-- la séparation entre deux scènes dans la même image
-
-### e. Qu’est-ce qu’il faut empêcher ?
-Exemples :
-- ajout de nouveaux personnages
-- mouvements brusques
-- morphing incontrôlé
-- déformation des sujets
-- changements de décor
-- panique ou chaos inutile
+5. **Iterate by reinforcing the prompt**
+   When a result was not strong enough, we did not change the whole idea; we only reinforced certain axes:
+   - more glitch
+   - slower movement
+   - more fixed camera
+   - cleaner separation between two worlds
+   - more natural behavior of a subject
 
 ---
 
-## 3. Construction de la structure de prompt
+## Detailed steps
 
-Nos prompts ont été construits presque toujours selon la même structure.
+## 1. Choosing reference images
 
-## Structure type
+We selected images on Pinterest that already had at least one of these criteria:
 
-### 1. Référence à l’image
-Nous demandons d’utiliser l’image importée comme référence principale et d’en préserver :
-- la composition
-- la lumière
-- les couleurs
-- l’ambiance
-- la disposition des éléments
+- immediately readable
+- singular atmosphere
+- strong visual idea
+- simple composition to preserve
+- contrast between normality and strangeness
 
-### 2. Description synthétique de la scène
-On reformule clairement ce que l’on voit pour verrouiller la lecture de Sora.
+Examples encountered in our work:
+- animals or fish in impossible contexts
+- distorted landscapes or architectures
+- cold, liminal, medical, or wintry scenes
+- glitched or photographically unstable atmospheres
 
-### 3. Caméra
-Très important : nous avons souvent imposé une caméra :
-- **complètement fixe**
-- ou avec un **très léger drift**
-- sans cut
-- sans zoom
-- sans pan ni tilt
+---
 
-Cela permet de préserver la force de l’image d’origine et d’éviter que Sora "réinvente" trop la scène.
+## 2. Analyzing each image before writing the prompt
+
+For each image, we broke the analysis into 5 questions:
+
+### a. What is the main subject?
+Examples:
+- a school of fish
+- computers in the snow
+- jellyfish in a forest
+- a warped road
+- a glitched sky
+
+### b. What is the dominant atmosphere?
+Examples:
+- strange
+- cold
+- surrealist
+- calm
+- unsettling
+- dreamlike
+- liminal
+
+### c. What is the ideal movement?
+We almost always chose movement that was:
+- slow
+- repetitive
+- natural in its rhythm
+- compatible with the original still image
+
+### d. What must absolutely be kept?
+Examples:
+- the original framing
+- the lighting
+- the geometry
+- the photographic quality
+- the separation between two scenes in the same image
+
+### e. What must be prevented?
+Examples:
+- addition of new characters
+- sudden movements
+- uncontrolled morphing
+- deformation of subjects
+- set changes
+- unnecessary panic or chaos
+
+---
+
+## 3. Building the prompt structure
+
+Our prompts were built almost always following the same structure.
+
+## Standard structure
+
+### 1. Image reference
+We ask to use the uploaded image as the main visual reference and to preserve:
+- the composition
+- the lighting
+- the colors
+- the atmosphere
+- the arrangement of elements
+
+### 2. Synthetic scene description
+We clearly restate what we see in order to lock in Sora's reading of the scene.
+
+### 3. Camera
+Very important: we often imposed a camera that was:
+- **completely fixed**
+- or with a **very slight drift**
+- no cuts
+- no zoom
+- no pan or tilt
+
+This preserves the strength of the original image and prevents Sora from "reinventing" the scene too much.
 
 ### 4. Motion
-Nous listons précisément les mouvements attendus :
-- qui bouge ?
-- à quelle vitesse ?
-- de quelle manière ?
-- avec quelle intensité ?
+We list precisely the expected movements:
+- who moves?
+- at what speed?
+- in what manner?
+- with what intensity?
 
-### 5. Style / lumière / mood
-Nous ajoutons ensuite des mots-clés de rendu :
+### 5. Style / lighting / mood
+We then add rendering keywords:
 - surreal realism
 - dreamlike
 - eerie
@@ -163,8 +163,8 @@ Nous ajoutons ensuite des mots-clés de rendu :
 - uncanny
 - poetic
 
-### 6. Contraintes négatives
-Enfin, nous terminons souvent par une série d’interdictions :
+### 6. Negative constraints
+Finally, we often end with a series of prohibitions:
 - no cuts
 - no camera shake
 - no new objects
@@ -174,38 +174,38 @@ Enfin, nous terminons souvent par une série d’interdictions :
 - no panic
 - no chaos
 
-Ces contraintes servent à empêcher les dérives les plus fréquentes.
+These constraints serve to prevent the most common drifts.
 
 ---
 
-## 4. Principes créatifs employés
+## 4. Creative principles used
 
-## A. Préserver l’étrangeté au lieu de la surjouer
+## A. Preserve the strangeness instead of overplaying it
 
-Nous avons évité les animations trop spectaculaires.  
-Le but était que la vidéo reste **étrange mais crédible dans sa logique interne**.
+We avoided overly spectacular animations.
+The goal was for the video to remain **strange but credible in its internal logic**.
 
-Exemples :
-- les poissons se déplacent comme s’ils étaient réellement dans l’eau
-- les méduses flottent doucement, presque naturellement
-- les voitures roulent normalement sur une route pourtant impossible
-- les écrans d’ordinateurs s’allument un à un, lentement
+Examples:
+- fish move as if they were really in water
+- jellyfish float gently, almost naturally
+- cars drive normally on an otherwise impossible road
+- computer screens turn on one by one, slowly
 
-Le contraste entre **mouvement normal** et **situation impossible** crée la force poétique de ces vidéos.
+The contrast between **normal movement** and **impossible situation** creates the poetic power of these videos.
 
 ---
 
-## B. Favoriser la lenteur
+## B. Favor slowness
 
-La lenteur a été un axe central.
+Slowness was a central axis.
 
-Pourquoi ?
-- elle conserve l’atmosphère de l’image
-- elle réduit les artefacts
-- elle rend le surréalisme plus convaincant
-- elle aide Sora à ne pas trop transformer la scène
+Why?
+- it preserves the image's atmosphere
+- it reduces artifacts
+- it makes surrealism more convincing
+- it helps Sora avoid transforming the scene too much
 
-Nous avons souvent demandé :
+We often requested:
 - slow movement
 - gentle drift
 - subtle motion
@@ -214,121 +214,121 @@ Nous avons souvent demandé :
 
 ---
 
-## C. Verrouiller le cadre
+## C. Lock the frame
 
-Quand l’image avait une composition forte, nous avons privilégié :
-- **caméra fixe**
-- **plan large**
-- **cadrage inchangé**
+When an image had a strong composition, we favored:
+- **fixed camera**
+- **wide shot**
+- **unchanged framing**
 
-Cela a été particulièrement utile pour :
-- les bancs de poissons dans une pièce
-- les ordinateurs dans la neige
-- le ciel glitché
-- les univers en diptyque
-
----
-
-## D. Faire bouger peu d’éléments à la fois
-
-Nous n’avons pas demandé que tout s’anime en même temps.  
-Nous avons choisi un nombre réduit d’éléments actifs :
-
-- sujet principal
-- éventuellement un léger mouvement d’arrière-plan
-- parfois une lumière, une fumée, un brouillard ou des rideaux
-
-Cette méthode garde l’image lisible.
+This was particularly useful for:
+- schools of fish in a room
+- computers in the snow
+- the glitched sky
+- diptych worlds
 
 ---
 
-## E. Traiter le glitch comme un comportement localisé
+## D. Move few elements at a time
 
-Quand nous avons travaillé sur les images glitchées, nous avons précisé que le glitch devait :
-- affecter surtout le ciel ou les nuages
-- rester intégré à la matière visuelle
-- ne pas devenir un bug plein écran
-- se manifester par bandes, déchirures, smears horizontaux
+We did not ask for everything to animate at once.
+We chose a limited number of active elements:
 
-Autrement dit, le glitch a été pensé comme **un phénomène du monde représenté**, pas comme une erreur générique de rendu.
+- main subject
+- possibly a slight background movement
+- sometimes light, smoke, fog, or curtains
 
----
-
-## 5. Cas particuliers utilisés dans notre méthode
-
-## a. Caméra fixe + sujet mobile
-Exemples :
-- poissons qui nagent dans une chambre
-- nuages qui passent avec glitch
-- ordinateurs qui s’allument un à un
-
-Cette formule fonctionne très bien pour conserver l’impact d’une image forte.
-
-## b. Monde impossible + comportement ordinaire
-Exemples :
-- poisson géant dans la ville
-- voitures sur route déformée
-- méduses en forêt
-
-Ici, nous avons demandé que le sujet ou les personnages se comportent **comme si l’impossible était normal**.
-
-## c. Deux univers distincts dans une seule image
-Dans le cas du diptyque méduses/licorne, nous avons formulé explicitement que :
-- le haut et le bas sont deux réalités séparées
-- il ne faut pas de fusion
-- il ne faut pas de transition
-- chaque moitié a son propre mouvement
-
-Cela permet d’éviter que Sora mélange les scènes.
-
-## d. Animation progressive
-Pour les ordinateurs dans la neige, nous avons demandé une progression :
-- allumage un par un
-- rythme irrégulier
-- apparition graduelle des erreurs écran
-
-Cette logique narrative simple aide à créer un plan vivant sans casser l’ambiance.
+This approach keeps the image readable.
 
 ---
 
-## 6. Méthode d’itération
+## E. Treat glitch as a localized behavior
 
-Notre méthode d’itération a consisté à modifier **un seul paramètre créatif à la fois**.
+When we worked on glitched images, we specified that the glitch should:
+- mainly affect the sky or clouds
+- remain integrated into the visual material
+- not become a full-screen bug
+- manifest as bands, tears, horizontal smears
 
-Exemples :
-- ajouter plus de glitch
-- faire bouger les nuages de droite à gauche
-- rendre le mouvement des poissons plus naturel
-- renforcer la fixité de la caméra
-- accentuer le caractère contemplatif
-
-C’est important, car si l’on change trop de choses d’un coup, on perd le contrôle du résultat.
+In other words, the glitch was conceived as **a phenomenon of the represented world**, not as a generic rendering error.
 
 ---
 
-## 7. Formule de prompt réutilisable
+## 5. Special cases used in our method
 
-Voici la formule générale utilisée :
+## a. Fixed camera + moving subject
+Examples:
+- fish swimming in a room
+- clouds passing with glitch
+- computers turning on one by one
+
+This formula works very well to preserve the impact of a strong image.
+
+## b. Impossible world + ordinary behavior
+Examples:
+- giant fish in the city
+- cars on a warped road
+- jellyfish in a forest
+
+Here, we asked for the subject or characters to behave **as if the impossible were normal**.
+
+## c. Two distinct worlds in a single image
+In the case of the jellyfish/unicorn diptych, we explicitly stated that:
+- the top and bottom are two separate realities
+- there should be no merging
+- there should be no transition
+- each half has its own movement
+
+This prevents Sora from mixing the scenes.
+
+## d. Progressive animation
+For the computers in the snow, we requested a progression:
+- turning on one by one
+- irregular rhythm
+- gradual appearance of screen errors
+
+This simple narrative logic helps create a living shot without breaking the atmosphere.
+
+---
+
+## 6. Iteration method
+
+Our iteration method consisted of modifying **one creative parameter at a time**.
+
+Examples:
+- add more glitch
+- make the clouds move from right to left
+- make the fish movement more natural
+- reinforce camera fixity
+- accentuate the contemplative quality
+
+This is important, because if too many things are changed at once, control over the result is lost.
+
+---
+
+## 7. Reusable prompt formula
+
+Here is the general formula used:
 
 ```md
 Use the uploaded image as the main visual reference and preserve the original composition, lighting, and atmosphere.
 
-[Description claire de la scène]
+[Clear description of the scene]
 
 Camera:
-[caméra fixe / léger mouvement / sans cuts]
+[fixed camera / slight movement / no cuts]
 
 Motion:
-[liste précise des éléments qui bougent]
+[precise list of elements that move]
 
 Style:
-[mots-clés esthétiques]
+[aesthetic keywords]
 
 Lighting:
-[type de lumière]
+[type of lighting]
 
 Mood:
-[atmosphère émotionnelle]
+[emotional atmosphere]
 
 Important:
 [preserve composition]
@@ -340,77 +340,77 @@ Important:
 
 ---
 
-## 8. Pourquoi cette méthode fonctionne
+## 8. Why this method works
 
-Cette méthodologie fonctionne bien car elle repose sur un équilibre entre :
+This methodology works well because it rests on a balance between:
 
-- **fidélité à l’image de départ**
-- **mouvement minimal mais significatif**
-- **contrôle fort du cadre**
-- **restrictions explicites**
-- **itération ciblée**
+- **fidelity to the original image**
+- **minimal but meaningful movement**
+- **strong frame control**
+- **explicit restrictions**
+- **targeted iteration**
 
-En pratique, cela aide à obtenir des vidéos qui ressemblent à :
-- des images fixes qui se réveillent
-- des rêves lents
-- des anomalies visuelles crédibles
-- des scènes impossibles mais calmes
+In practice, this helps produce videos that resemble:
+- still images waking up
+- slow dreams
+- credible visual anomalies
+- impossible but calm scenes
 
 ---
 
-## 9. Limites et vigilance
+## 9. Limits and cautions
 
-### a. Pinterest comme source de référence
-Les images ont été trouvées sur Pinterest, donc Pinterest a servi ici de **source d’inspiration visuelle**.  
-Avant toute diffusion publique ou usage commercial, il faut vérifier :
-- l’origine réelle des images
-- les droits d’auteur associés
-- les éventuelles restrictions d’usage
+### a. Pinterest as a reference source
+The images were found on Pinterest, which served here as a **visual inspiration source**.
+Before any public distribution or commercial use, it is necessary to verify:
+- the actual origin of the images
+- the associated copyrights
+- any usage restrictions
 
-### b. Risque de dérive de génération
-Même avec un prompt précis, Sora peut :
-- ajouter des éléments
-- modifier la composition
-- exagérer le mouvement
-- transformer l’ambiance
+### b. Risk of generation drift
+Even with a precise prompt, Sora may:
+- add elements
+- modify the composition
+- exaggerate movement
+- transform the atmosphere
 
-D’où l’importance :
-- d’écrire des contraintes négatives
-- de garder une animation simple
-- d’itérer progressivement
+Hence the importance of:
+- writing negative constraints
+- keeping animation simple
+- iterating progressively
 
 ---
 
 ## 10. Conclusion
 
-La méthodologie employée repose sur une idée simple :  
-**partir d’images très fortes trouvées sur Pinterest, analyser leur logique visuelle, puis demander à Sora 2 de n’animer qu’un petit nombre d’éléments, de façon lente, précise et cohérente avec l’atmosphère d’origine.**
+The methodology used rests on a simple idea:
+**start from very strong images found on Pinterest, analyze their visual logic, then ask Sora 2 to animate only a small number of elements, slowly, precisely, and consistently with the original atmosphere.**
 
-Nous n’avons pas cherché à transformer complètement les images.  
-Nous avons cherché à **les activer**, à leur donner un souffle, un comportement ou une anomalie temporelle, tout en respectant ce qui faisait déjà leur puissance visuelle.
+We did not seek to completely transform the images.
+We sought to **activate them**, to give them a breath, a behavior, or a temporal anomaly, while respecting what already made them visually powerful.
 
-C’est cette combinaison entre :
-- image de départ forte,
-- mouvement minimal,
-- cadre verrouillé,
-- prompt structuré,
-- et itérations ciblées,
+It is this combination of:
+- strong source image,
+- minimal movement,
+- locked frame,
+- structured prompt,
+- and targeted iterations,
 
-qui constitue la méthodologie utilisée pour produire ces vidéos.
+that constitutes the methodology used to produce these videos.
 
 ---
 
-## Checklist pratique
+## Practical checklist
 
-Avant de lancer une génération Sora 2, vérifier :
+Before launching a Sora 2 generation, verify:
 
-- image de référence bien choisie
-- sujet principal identifié
-- atmosphère clairement définie
-- caméra verrouillée si nécessaire
-- mouvement principal simple
-- pas trop d’éléments animés à la fois
-- contraintes négatives présentes
-- consignes de conservation de composition bien explicites
-- logique de la scène clairement formulée
-- droits d’usage de l’image de référence vérifiés si publication prévue
+- reference image well chosen
+- main subject identified
+- atmosphere clearly defined
+- camera locked if necessary
+- main movement simple
+- not too many animated elements at once
+- negative constraints present
+- composition preservation instructions clearly explicit
+- scene logic clearly stated
+- usage rights of reference image verified if publication is planned

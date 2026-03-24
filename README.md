@@ -1,57 +1,57 @@
-# Prompting the Unreal — Recherche Sora / OpenAI
+# Prompting the Unreal — Sora / OpenAI Research
 
-Exploration des capacités de génération vidéo de **Sora (OpenAI)** à travers trois axes de recherche distincts, présentés dans une page web unique.
+Exploration of **Sora (OpenAI)**'s video generation capabilities through three distinct research directions, presented in a single web page.
 
-**Page web :** [https://seg1-exe.github.io/openai-sora-research/](https://seg1-exe.github.io/openai-sora-research/)
+**Web page:** [https://seg1-exe.github.io/openai-sora-research/](https://seg1-exe.github.io/openai-sora-research/)
 
 ---
 
-## Structure du dépôt
+## Repository structure
 
 ```
 .
-├── index.html              # Page de présentation principale (GitHub Pages)
-├── makingoff.mov           # Vidéo making-of du projet
+├── index.html              # Main presentation page (GitHub Pages)
+├── makingoff.mov           # Project making-of video
 │
-├── OpenAI-hiphop/          # Projet 1 — Clip hip-hop années 90
-│   ├── hiphop.md           # Prompts utilisés (3 itérations)
-│   ├── first.mp4           # Génération 1 : cypher de danse
-│   ├── second.mp4          # Génération 2 : montage multi-scènes
-│   └── final.mp4           # Génération finale : clips assemblés
+├── OpenAI-hiphop/          # Project 1 — 90s hip-hop music video
+│   ├── hiphop.md           # Prompts used (3 iterations)
+│   ├── first.mp4           # Generation 1: dance cypher
+│   ├── second.mp4          # Generation 2: multi-scene edit
+│   └── final.mp4           # Final generation: assembled clips
 │
-├── OpenAI-unrealistic/     # Projet 2 — Images irréalistes animées
-│   ├── README.md           # Prompts pour chaque vidéo
+├── OpenAI-unrealistic/     # Project 2 — Animated surrealist visuals
+│   ├── README.md           # Prompts for each video
 │   ├── Méthodologie Sora Vidéos Pinterest.md
-│   ├── images-ref/         # Images de référence Pinterest
-│   └── videos/             # Vidéos générées (cloportes, poisson, licorne,
-│                           #   ordinateurs, roads, clouds…)
+│   ├── images-ref/         # Pinterest reference images
+│   └── videos/             # Generated videos (woodlice, fish, unicorn,
+│                           #   computers, roads, clouds…)
 │
-└── OpenAI-reves/           # Projet 3 — Rêves transcrits → vidéos Sora
-    ├── README.md           # Méthodologie complète
-    ├── main.py             # Script Python (Whisper → transcription)
-    ├── prompts.md          # Prompts Sora issus des rêves
-    ├── transcriptions/     # Textes transcrits (Drake, JO, US)
-    └── videos/             # Vidéos générées (Drake.mp4, JO.mp4, Balade_au_US.mp4)
+└── OpenAI-reves/           # Project 3 — Transcribed dreams → Sora videos
+    ├── README.md           # Full methodology
+    ├── main.py             # Python script (Whisper → transcription)
+    ├── prompts.md          # Sora prompts derived from dreams
+    ├── transcriptions/     # Transcribed texts (Drake, JO, US)
+    └── videos/             # Generated videos (Drake.mp4, JO.mp4, Balade_au_US.mp4)
 ```
 
 ---
 
-## Les trois projets
+## The three projects
 
-### 1. Clip hip-hop — `OpenAI-hiphop/`
-Génération d'un clip musical old-school années 90 en style 8mm/VHS, avec caméra fisheye, danseurs, lowriders et murals. Trois itérations de prompts progressivement détaillées, du plan unique au montage multi-scènes.
+### 1. Hip-hop music video — `OpenAI-hiphop/`
+Generation of an old-school 90s music video in 8mm/VHS style, featuring a fisheye camera, dancers, lowriders, and murals. Three progressively detailed prompt iterations, from a single shot to a full multi-scene edit.
 
-### 2. Images irréalistes animées — `OpenAI-unrealistic/`
-Animation de visuels surréalistes à partir d'images de référence Pinterest : cloportes géants dans un jardin onirique, poisson volant en ville, licorne et méduses, ordinateurs sous la neige, routes déformées, nuages glitchés. Chaque vidéo est générée à partir d'un prompt basé sur l'image source.
+### 2. Animated surrealist visuals — `OpenAI-unrealistic/`
+Animation of surrealist visuals from Pinterest reference images: giant woodlice in a dreamlike garden, a fish flying over the city, a unicorn and jellyfish, computers in the snow, warped roads, glitched clouds. Each video is generated from a prompt based on the source image.
 
-### 3. Rêves → vidéos Sora — `OpenAI-reves/`
-Pipeline complet : enregistrement vocal d'un rêve → transcription automatique (OpenAI Whisper via `main.py`) → reformulation en prompt visuel → génération Sora. Trois rêves traités : Drake avec un groupe d'amis, une balade aux États-Unis, et les Jeux Olympiques.
+### 3. Dreams → Sora videos — `OpenAI-reves/`
+Full pipeline: voice recording of a dream → automatic transcription (OpenAI Whisper via `main.py`) → reformulation into a visual prompt → Sora generation. Three dreams processed: Drake with a group of friends, a road trip across the United States, and the Olympic Games.
 
 ---
 
-## Technologies utilisées
+## Technologies used
 
-- **Sora** (OpenAI) — génération vidéo
-- **Whisper** (OpenAI Audio API) — transcription vocale
-- **Python** — pipeline de transcription (`OpenAI-reves/main.py`)
-- **HTML / CSS** — page de présentation statique
+- **Sora** (OpenAI) — video generation
+- **Whisper** (OpenAI Audio API) — speech transcription
+- **Python** — transcription pipeline (`OpenAI-reves/main.py`)
+- **HTML / CSS** — static presentation page

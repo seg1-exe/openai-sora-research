@@ -1,171 +1,171 @@
-# Méthodologie : passer de transcriptions de rêves à des prompts Sora
+# Methodology: turning dream transcriptions into Sora prompts
 
-## Objectif
-Transformer des mémos vocaux de rêves en prompts Sora clairs, visuels et exploitables pour générer des clips cohérents.
-
----
-
-## Workflow global
-
-1. **Enregistrer les rêves en audio**
-   - Un fichier audio par rêve.
-   - Idéalement avec un nom simple et identifiable.
-
-2. **Transcrire les vocaux en texte**
-   - Utiliser un outil de transcription (par exemple l’Audio API d’OpenAI).
-   - Sortie attendue : un fichier texte par audio.
-
-3. **Nettoyer la transcription**
-   - Corriger la ponctuation.
-   - Enlever les répétitions inutiles.
-   - Garder le sens exact du rêve.
-   - Ne pas interpréter psychologiquement.
-
-4. **Transformer la transcription en matière visuelle**
-   - Extraire les éléments montrables à l’écran.
-   - Reformuler le rêve en scène plutôt qu’en récit parlé.
-
-5. **Produire plusieurs niveaux de sortie pour Sora**
-   - Un résumé visuel.
-   - Une fiche scène structurée.
-   - Un prompt Sora simple.
-   - Un prompt Sora cinématographique.
-   - Éventuellement un storyboard en 3 plans.
+## Goal
+Transform voice memos of dreams into clear, visual, and usable Sora prompts to generate coherent clips.
 
 ---
 
-## Principe clé
+## Overall workflow
 
-Une transcription de rêve n’est **pas** un bon prompt Sora en l’état.
+1. **Record dreams as audio**
+   - One audio file per dream.
+   - Ideally with a simple, identifiable name.
 
-Il faut convertir le texte en :
-- **sujet**,
-- **décor**,
+2. **Transcribe the voice memos into text**
+   - Use a transcription tool (e.g. the OpenAI Audio API).
+   - Expected output: one text file per audio file.
+
+3. **Clean the transcription**
+   - Fix punctuation.
+   - Remove unnecessary repetitions.
+   - Keep the exact meaning of the dream.
+   - Do not interpret psychologically.
+
+4. **Transform the transcription into visual material**
+   - Extract elements that can be shown on screen.
+   - Reframe the dream as a scene rather than a spoken narration.
+
+5. **Produce multiple output levels for Sora**
+   - A visual summary.
+   - A structured scene sheet.
+   - A simple Sora prompt.
+   - A cinematic Sora prompt.
+   - Optionally a 3-shot storyboard.
+
+---
+
+## Key principle
+
+A dream transcription is **not** a good Sora prompt as-is.
+
+The text must be converted into:
+- **subject**,
+- **setting**,
 - **action**,
 - **transformation**,
-- **ambiance**,
-- **caméra**,
-- **lumière**,
+- **mood**,
+- **camera**,
+- **lighting**,
 - **audio**.
 
-Autrement dit :
+In other words:
 
-> récit brut → scène visuelle → prompt vidéo
+> raw narration → visual scene → video prompt
 
 ---
 
-## Méthode de transformation d’un rêve
+## Method for transforming a dream
 
-Pour chaque transcription nettoyée, on produit les éléments suivants.
+For each cleaned transcription, the following elements are produced.
 
-### 1. Résumé visuel
-Trois lignes maximum pour décrire :
-- ce qu’on voit,
-- ce qui est étrange ou marquant,
-- l’émotion dominante.
+### 1. Visual summary
+Three lines maximum to describe:
+- what is seen,
+- what is strange or striking,
+- the dominant emotion.
 
-### 2. Fiche scène
-Structure utilisée :
-- **Sujet principal**
-- **Décor**
+### 2. Scene sheet
+Structure used:
+- **Main subject**
+- **Setting**
 - **Action**
-- **Élément fort / transformation**
-- **Ambiance**
-- **Style visuel**
-- **Caméra**
-- **Lumière**
+- **Key element / transformation**
+- **Mood**
+- **Visual style**
+- **Camera**
+- **Lighting**
 - **Palette**
 - **Audio**
 
-### 3. Prompt Sora simple
-But : obtenir une première génération stable.
+### 3. Simple Sora prompt
+Goal: obtain a first stable generation.
 
-Caractéristiques :
-- une seule scène forte,
-- peu d’éléments,
-- action centrale claire,
-- style et caméra simples.
+Characteristics:
+- a single strong scene,
+- few elements,
+- clear central action,
+- simple style and camera.
 
-### 4. Prompt Sora cinématographique
-But : enrichir la scène.
+### 4. Cinematic Sora prompt
+Goal: enrich the scene.
 
-Caractéristiques :
-- décor plus détaillé,
-- texture émotionnelle,
-- mouvement de caméra,
-- lumière,
-- rythme,
-- ambiance sonore.
+Characteristics:
+- more detailed setting,
+- emotional texture,
+- camera movement,
+- lighting,
+- rhythm,
+- sound atmosphere.
 
-### 5. Storyboard en 3 plans
-Utilisé si le rêve contient plusieurs moments.
+### 5. 3-shot storyboard
+Used if the dream contains several moments.
 
-Format :
-- **Plan 1** : mise en place
-- **Plan 2** : bascule / élément étrange
-- **Plan 3** : moment culminant ou émotion finale
+Format:
+- **Shot 1**: setup
+- **Shot 2**: pivot / strange element
+- **Shot 3**: climactic moment or final emotion
 
 ---
 
-## Règles de prompting retenues
+## Prompting rules used
 
-### 1. Un clip = un moment fort
-Éviter d’entasser tout le rêve dans un seul prompt.
+### 1. One clip = one strong moment
+Avoid cramming the whole dream into a single prompt.
 
-Mieux vaut découper en scènes :
-- arrivée dans le décor,
+Better to break it into scenes:
+- arrival in the setting,
 - transformation,
-- réaction,
+- reaction,
 - conclusion.
 
-### 2. Prioriser le visuel
-Un bon prompt décrit ce qui peut être montré à l’écran :
-- lieux,
-- personnages,
-- gestes,
-- objets,
-- métamorphoses,
-- sons,
-- lumière,
-- mouvement.
+### 2. Prioritize the visual
+A good prompt describes what can be shown on screen:
+- places,
+- characters,
+- gestures,
+- objects,
+- metamorphoses,
+- sounds,
+- lighting,
+- movement.
 
-### 3. Éviter les abstractions non visuelles
-Par exemple, remplacer :
-- “nostalgie profonde”
-par
-- “une chambre d’enfance vide au coucher du soleil, poussière dans la lumière”.
+### 3. Avoid non-visual abstractions
+For example, replace:
+- "deep nostalgia"
+with:
+- "an empty childhood bedroom at sunset, dust in the light".
 
-### 4. Garder une cohérence de scène
-Limiter :
-- le nombre de lieux,
-- le nombre de personnages,
-- les changements d’époque,
-- les changements d’action trop brusques.
+### 4. Maintain scene coherence
+Limit:
+- the number of locations,
+- the number of characters,
+- time period changes,
+- overly abrupt action changes.
 
-### 5. Ajouter la caméra et l’audio
-Les prompts étaient systématiquement renforcés par :
-- type de plan,
-- mouvement caméra,
-- lumière,
-- rythme,
-- ambiance sonore.
+### 5. Add camera and audio
+Prompts were systematically reinforced with:
+- shot type,
+- camera movement,
+- lighting,
+- rhythm,
+- sound atmosphere.
 
 ---
 
-## Structure type d’un prompt Sora
+## Standard Sora prompt structure
 
-Ordre recommandé :
+Recommended order:
 
-1. **Sujet**
-2. **Décor**
+1. **Subject**
+2. **Setting**
 3. **Action**
-4. **Ambiance**
-5. **Style visuel**
-6. **Caméra**
-7. **Lumière / couleurs**
+4. **Mood**
+5. **Visual style**
+6. **Camera**
+7. **Lighting / colors**
 8. **Audio**
 
-Exemple de squelette :
+Example skeleton:
 
 ```text
 A dreamlike cinematic scene featuring [subject] in [setting].
@@ -180,92 +180,92 @@ Audio: [ambience / sounds].
 
 ---
 
-## Format de sortie utilisé pour chaque rêve
+## Output format used for each dream
 
-Pour chaque transcription envoyée, la sortie produite était :
+For each transcription submitted, the output produced was:
 
-1. **Résumé visuel**
-2. **Fiche scène**
-3. **Prompt Sora simple**
-4. **Prompt Sora cinématographique**
-5. **Version storyboard en 3 plans** si pertinent
-
----
-
-## Exemple de logique appliquée
-
-### Transcription nettoyée
-Un groupe de potes de fac passe un week-end ensemble, avec Drake présent comme si c’était normal. À un moment, on lui fait écouter du rap français et il kiffe.
-
-### Reformulation visuelle
-- Groupe d’amis dans un appartement chaleureux
-- Drake intégré naturellement au groupe
-- Moment drôle où il découvre un morceau de rap français
-
-### Résultat en prompt
-On ne garde pas tout le week-end.
-On choisit **le moment central** :
-
-> Drake est assis avec le groupe dans un appartement étudiant, quelqu’un lance de la musique sur une enceinte, Drake écoute, sourit, valide le son, tout le monde rigole.
+1. **Visual summary**
+2. **Scene sheet**
+3. **Simple Sora prompt**
+4. **Cinematic Sora prompt**
+5. **3-shot storyboard version** if relevant
 
 ---
 
-## Bonnes pratiques retenues
+## Example of applied logic
 
-- Faire un dossier par rêve si besoin.
-- Garder la transcription nettoyée en archive.
-- Créer une version courte spécifiquement pensée pour la vidéo.
-- Commencer par un prompt simple.
-- Enrichir ensuite si nécessaire.
-- Découper en storyboard dès qu’un rêve contient plusieurs tableaux.
+### Cleaned transcription
+A group of college friends spends a weekend together, with Drake present as if it were totally normal. At one point, someone plays French rap for him and he loves it.
 
----
+### Visual reformulation
+- Group of friends in a warm apartment
+- Drake naturally integrated into the group
+- Funny moment when he discovers a French rap track
 
-## Erreurs à éviter
+### Result as a prompt
+We do not keep the whole weekend.
+We choose **the central moment**:
 
-- Coller toute la transcription brute dans Sora.
-- Mettre trop d’idées dans 10 secondes de clip.
-- Décrire des émotions sans les traduire visuellement.
-- Oublier le mouvement de caméra.
-- Oublier le son.
-- Changer de lieu et de logique toutes les deux phrases.
+> Drake is sitting with the group in a student apartment, someone starts playing music on a speaker, Drake listens, smiles, approves the track, and everyone laughs.
 
 ---
 
-## Workflow conseillé pour la suite
+## Best practices
 
-Pour chacun des 18 rêves :
-
-1. Garder la **transcription nettoyée**.
-2. En faire un **résumé visuel**.
-3. Remplir la **fiche scène**.
-4. Générer un **prompt Sora simple**.
-5. Générer un **prompt Sora cinématographique**.
-6. Ajouter un **storyboard** si le rêve est narratif.
+- Create one folder per dream if needed.
+- Keep the cleaned transcription as an archive.
+- Create a short version specifically designed for video.
+- Start with a simple prompt.
+- Enrich it afterward if necessary.
+- Break into a storyboard as soon as a dream contains several scenes.
 
 ---
 
-## Utilisation pratique avec ChatGPT
+## Mistakes to avoid
 
-Prompt de travail conseillé :
+- Pasting the entire raw transcription into Sora.
+- Cramming too many ideas into 10 seconds of clip.
+- Describing emotions without translating them visually.
+- Forgetting camera movement.
+- Forgetting sound.
+- Changing location and logic every two sentences.
+
+---
+
+## Recommended workflow for next steps
+
+For each of the 18 dreams:
+
+1. Keep the **cleaned transcription**.
+2. Produce a **visual summary**.
+3. Fill in the **scene sheet**.
+4. Generate a **simple Sora prompt**.
+5. Generate a **cinematic Sora prompt**.
+6. Add a **storyboard** if the dream is narrative.
+
+---
+
+## Practical use with ChatGPT
+
+Recommended working prompt:
 
 ```text
-Je vais te donner une transcription nettoyée d’un rêve.
-Transforme-la en :
-1. résumé visuel en 3 lignes,
-2. fiche scène : sujet, décor, action, transformation, ambiance, caméra, lumière, palette, audio,
-3. prompt Sora simple,
-4. prompt Sora cinématographique,
-5. storyboard en 3 plans si le rêve s’y prête.
-Garde uniquement ce qui est visuellement montrable. N’ajoute pas d’analyse psychologique.
+I am going to give you a cleaned transcription of a dream.
+Transform it into:
+1. a 3-line visual summary,
+2. a scene sheet: subject, setting, action, transformation, mood, camera, lighting, palette, audio,
+3. a simple Sora prompt,
+4. a cinematic Sora prompt,
+5. a 3-shot storyboard if the dream lends itself to it.
+Keep only what is visually showable on screen. Do not add any psychological analysis.
 ```
 
 ---
 
 ## Conclusion
 
-La méthodologie employée repose sur une idée simple :
+The methodology used rests on a simple idea:
 
-> un rêve doit être converti en scène filmable avant d’être donné à Sora.
+> a dream must be converted into a filmable scene before being given to Sora.
 
-Le travail principal n’est donc pas seulement la transcription, mais la **traduction du rêve en langage visuel et cinématographique**.
+The main work is therefore not just the transcription, but the **translation of the dream into visual and cinematic language**.
