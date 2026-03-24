@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prompting the Unreal — Arthur Gillier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --bg2: #ffffff;
+      --text: #1a1a1a;
+      --text-light: #555;
+      --text-muted: #888;
+      --accent: #1a6b5c;
+      --accent-light: #e8f4f1;
+      --accent2: #c8501a;
+      --border: #ddd;
+      --code-bg: #1e1e2e;
+      --code-text: #cdd6f4;
+      --section-num: #c8501a;
+      --max-w: 860px;
+      --sidebar-w: 220px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+
+    /* ── LAYOUT ── */
+    .page-wrapper {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      min-height: 100vh;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── SIDEBAR NAV ── */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 2rem 1.2rem 2rem 1.8rem;
+      border-right: 1px solid var(--border);
+      font-size: 0.78rem;
+      background: var(--bg);
+    }
+
+    .sidebar-logo {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+      line-height: 1.4;
+    }
+
+    .sidebar nav ul {
+      list-style: none;
+    }
+
+    .sidebar nav > ul > li {
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar nav a {
+      text-decoration: none;
+      color: var(--text-light);
+      display: block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      line-height: 1.4;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .sidebar nav a.section-link {
+      font-weight: 500;
+      font-size: 0.76rem;
+    }
+
+    .sidebar nav a.sub-link {
+      font-size: 0.72rem;
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      padding: 0 3rem 6rem;
+      max-width: calc(var(--max-w) + 6rem);
+    }
+
+    /* ── COVER ── */
+    .cover {
+      padding: 6rem 0 4rem;
+      border-bottom: 2px solid var(--text);
+      margin-bottom: 4rem;
+    }
+
+    .cover-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .cover h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+      color: var(--text);
+    }
+
+    .cover h1 em {
+      color: var(--accent2);
+      font-style: italic;
+    }
+
+    .cover-subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      font-style: italic;
+      font-family: 'Lora', serif;
+      margin-bottom: 2.5rem;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    .cover-meta-block strong {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      margin-bottom: 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--section-num);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 2.5rem 0 1rem;
+      color: var(--text);
+    }
+
+    h4 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 2rem 0 0.8rem;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      max-width: var(--max-w);
+      color: var(--text-light);
+    }
+
+    p strong { color: var(--text); }
+
+    /* ── ABSTRACT ── */
+    .abstract-box {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      border-radius: 0 6px 6px 0;
+      max-width: var(--max-w);
+    }
+
+    .abstract-box p {
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 0;
+    }
+
+    /* ── RESEARCH QUESTIONS ── */
+    .rq-list {
+      list-style: none;
+      counter-reset: rq;
+      max-width: var(--max-w);
+      margin-bottom: 1.5rem;
+    }
+
+    .rq-list li {
+      counter-increment: rq;
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .rq-list li::before {
+      content: "RQ" counter(rq);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: var(--accent2);
+      color: white;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      white-space: nowrap;
+      align-self: flex-start;
+      margin-top: 0.2rem;
+    }
+
+    /* ── VIDEO ── */
+    .video-container {
+      margin: 1.5rem 0 2rem;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .video-container video {
+      width: 100%;
+      display: block;
+      max-height: 500px;
+    }
+
+    .video-caption {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0.6rem 1rem;
+      background: #f0f0ee;
+      font-style: italic;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── MEDIA GRID (image + video comparison) ── */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+      align-items: start;
+    }
+
+    .compare-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .compare-item img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+
+    .compare-item video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+
+    .compare-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 500;
+      padding: 0.5rem 0.8rem;
+      background: #f0f0ee;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── VIDEO ROW ── */
+    .video-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    /* ── PROMPT BLOCK ── */
+    .prompt-block {
+      margin: 1.5rem 0 2rem;
+      max-width: var(--max-w);
+    }
+
+    .prompt-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .prompt-block pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.65;
+      padding: 1.5rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ── TRANSCRIPTION BLOCK ── */
+    .transcription-block {
+      background: #fff8f0;
+      border: 1px solid #e8d5b7;
+      border-radius: 6px;
+      padding: 1.2rem 1.5rem;
+      margin: 1rem 0 1.5rem;
+      max-width: var(--max-w);
+    }
+
+    .transcription-block .t-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .transcription-block p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #4a3520;
+      margin: 0;
+    }
+
+    /* ── CALLOUT ── */
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent2);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+      margin: 2rem 0;
+      max-width: var(--max-w);
+    }
+
+    .callout .callout-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+    }
+
+    .callout p {
+      font-size: 0.88rem;
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* ── FINDING BOXES ── */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .finding-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .finding-card .fc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .finding-card p {
+      font-size: 0.84rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* ── CODE BLOCK (python) ── */
+    .code-block {
+      margin: 1.5rem 0;
+      max-width: var(--max-w);
+    }
+
+    .code-block pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.77rem;
+      line-height: 1.6;
+      padding: 1.5rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .code-kw  { color: #cba6f7; }
+    .code-fn  { color: #89b4fa; }
+    .code-str { color: #a6e3a1; }
+    .code-cm  { color: #6c7086; font-style: italic; }
+    .code-num { color: #fab387; }
+
+    /* ── PIPELINE DIAGRAM ── */
+    .pipeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 1.5rem 0 2rem;
+      flex-wrap: wrap;
+      max-width: var(--max-w);
+    }
+
+    .pipe-step {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: center;
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .pipe-step span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 0.2rem;
+    }
+
+    .pipe-arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+      padding: 0 0.3rem;
+      flex-shrink: 0;
+    }
+
+    /* ── TABLE ── */
+    .comparison-table {
+      width: 100%;
+      max-width: var(--max-w);
+      border-collapse: collapse;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.84rem;
+    }
+
+    .comparison-table th {
+      text-align: left;
+      padding: 0.7rem 1rem;
+      background: var(--text);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .comparison-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-light);
+      vertical-align: top;
+    }
+
+    .comparison-table tr:nth-child(even) td {
+      background: var(--bg);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ── UTILITIES ── */
+    .tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .page-wrapper { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main-content { padding: 0 1.2rem 4rem; }
+      .cover-meta { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      OpenAI Creative Lab<br>Paris 8 University<br>2025–2026
+    </div>
+    <nav>
+      <ul>
+        <li><a class="section-link" href="#abstract">Abstract</a></li>
+        <li><a class="section-link" href="#introduction">01 — Introduction</a></li>
+        <li><a class="section-link" href="#setup">02 — Technical Setup</a></li>
+        <li><a class="section-link" href="#experiment-1">03 — Experiment I</a></li>
+        <ul>
+          <li><a class="sub-link" href="#exp1-process">Process</a></li>
+          <li><a class="sub-link" href="#exp1-prompts">Prompts</a></li>
+          <li><a class="sub-link" href="#exp1-results">Results</a></li>
+        </ul>
+        <li><a class="section-link" href="#experiment-2">04 — Experiment II</a></li>
+        <ul>
+          <li><a class="sub-link" href="#exp2-pipeline">Pipeline</a></li>
+          <li><a class="sub-link" href="#exp2-dreams">The Three Dreams</a></li>
+          <li><a class="sub-link" href="#exp2-limits">Limits</a></li>
+        </ul>
+        <li><a class="section-link" href="#experiment-3">05 — Experiment III</a></li>
+        <ul>
+          <li><a class="sub-link" href="#exp3-method">Method</a></li>
+          <li><a class="sub-link" href="#exp3-works">Works</a></li>
+        </ul>
+        <li><a class="section-link" href="#analysis">06 — Analysis</a></li>
+        <li><a class="section-link" href="#conclusion">07 — Conclusion</a></li>
+        <li><a class="section-link" href="#appendix">08 — Appendix</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+
+    <!-- COVER -->
+    <div class="cover" id="cover">
+      <div class="cover-label">Creative Research Documentation</div>
+      <h1>Prompting the <em>Unreal</em><br>Three Approaches to AI Video Generation with Sora 2</h1>
+      <p class="cover-subtitle">From text-based prompting to dream transcription and image-guided surrealism</p>
+      <div class="cover-meta">
+        <div class="cover-meta-block">
+          <strong>Author</strong>
+          Arthur Gillier
+        </div>
+        <div class="cover-meta-block">
+          <strong>Program</strong>
+          Master 1 — Création et Édition Numérique (CEN)
+        </div>
+        <div class="cover-meta-block">
+          <strong>Course</strong>
+          OpenAI Creative Lab
+        </div>
+        <div class="cover-meta-block">
+          <strong>Academic year</strong>
+          2025–2026
+        </div>
+        <div class="cover-meta-block">
+          <strong>Supervisors — Paris 8</strong>
+          Rosa Cinelli, Everardo Reyes
+        </div>
+        <div class="cover-meta-block">
+          <strong>OpenAI Representative</strong>
+          Souki Mansoor
+        </div>
+      </div>
+    </div>
+
+    <!-- ABSTRACT -->
+    <section id="abstract">
+      <div class="section-header">
+        <span class="section-num">00</span>
+        <h2>Abstract</h2>
+      </div>
+      <div class="abstract-box">
+        <p>
+          This document presents three consecutive creative experiments conducted with Sora 2, OpenAI's video generation model, as part of the OpenAI Creative Lab at Paris 8 University. Each experiment represents a distinct methodology: pure text-based prompting inspired by 1990s hip-hop aesthetics, a personal pipeline converting voice-recorded dreams into cinematic video, and the animation of surrealist reference images sourced from Pinterest. The work raises practical and critical questions about the controllability of generative video, the limitations of human figure synthesis, and the growing inability to distinguish AI-generated footage from reality — with particular attention to the societal implications of these tools in the context of disinformation and influence operations.
+        </p>
+      </div>
+      <p>
+        <span class="tag">Sora 2</span>
+        <span class="tag">Generative video</span>
+        <span class="tag">Prompt engineering</span>
+        <span class="tag">Dream transcription</span>
+        <span class="tag">Surrealism</span>
+        <span class="tag">AI + disinformation</span>
+      </p>
+    </section>
+
+    <!-- 01 INTRODUCTION -->
+    <section id="introduction">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Introduction</h2>
+      </div>
+
+      <p>
+        The OpenAI Creative Lab is a course offered at Paris 8 University in partnership with OpenAI, designed to give students access to production-level AI tools in an experimental, research-oriented setting. This documentation covers three video generation projects produced during the 2025–2026 academic year using Sora 2, OpenAI's state-of-the-art text-to-video and image-to-video model.
+      </p>
+
+      <p>
+        Rather than treating Sora 2 as a black box, these experiments were designed to probe it from different angles: first as a purely responsive tool driven by written instructions, then as a medium for personal and subconscious material, and finally as an animation engine guided by pre-existing visual identities. Each experiment was conceived independently, but together they form a coherent arc — moving from the general to the personal, and from the realistic to the deliberately unreal.
+      </p>
+
+      <p>
+        A secondary thread runs through all three experiments: the question of <strong>perceptual credibility</strong>. When can AI-generated video be mistaken for real footage? When can it not, and why? This question carries significant weight beyond aesthetics — it connects directly to the use of such tools in military propaganda, political influence operations, and mass disinformation. The findings presented here are partial and specific to Sora 2, but they point toward issues the field must urgently address.
+      </p>
+
+      <h3>Research Questions</h3>
+      <ul class="rq-list">
+        <li>How does the granularity and structure of a text prompt affect the quality and coherence of AI-generated video?</li>
+        <li>Can subjective, non-visual source material (spoken dream recordings) be systematically translated into convincing cinematic output?</li>
+        <li>Does grounding generation in a strong reference image produce more perceptually credible results than pure text-to-video generation?</li>
+        <li>At what point does AI-generated video become indistinguishable from documentary or fictional footage, and what are the societal implications of that threshold?</li>
+      </ul>
+    </section>
+
+    <!-- 02 TECHNICAL SETUP -->
+    <section id="setup">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Technical Setup</h2>
+      </div>
+
+      <p>
+        All video generation was conducted through a custom interface provided by the OpenAI Creative Lab team: <strong>openai-sora-demo.vercel.app</strong>. This interface provides direct API access to Sora 2, yielding demonstrably better results than those available through the standard consumer application. The API allows finer control over generation parameters and offers higher output fidelity — a key distinction when evaluating the quality of results in this documentation.
+      </p>
+
+      <p>
+        The transcription pipeline used in Experiment II was implemented in Python using the OpenAI <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em;background:#eee;padding:0.1em 0.4em;border-radius:3px;">gpt-4o-transcribe</code> model via the Audio API, and was assisted in its design by ChatGPT. The complete source code is included in the Appendix.
+      </p>
+
+      <p>Below is a short screen recording showing the Sora 2 interface in use during production:</p>
+
+      <div class="video-container">
+        <video controls preload="metadata">
+          <source src="makingoff.mov" type="video/quicktime">
+          <source src="makingoff.mov" type="video/mp4">
+        </video>
+        <div class="video-caption">Technical illustration — Sora 2 API interface (openai-sora-demo.vercel.app) during video generation</div>
+      </div>
+    </section>
+
+    <!-- 03 EXPERIMENT I -->
+    <section id="experiment-1">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Experiment I — The Hip-Hop Clip</h2>
+      </div>
+
+      <p>
+        <span class="tag">Text-to-video</span>
+        <span class="tag">Iterative prompting</span>
+        <span class="tag">90s aesthetic</span>
+      </p>
+
+      <p>
+        The first experiment emerged from an afternoon spent watching old-school 1990s American hip-hop music videos. The visual language of that era — fisheye lenses, VHS grain, handheld cameras at low angles, the gritty aesthetics of basketball courts and lowriders — felt like a rich and specific enough starting point to test Sora 2's capacity for stylistic reproduction.
+      </p>
+
+      <p>
+        This experiment relies entirely on <strong>text-to-video generation</strong>: no reference image is used, and all visual information is encoded in natural language prompts. It is the most direct form of engagement with the tool, and also, as the results demonstrate, the most limited in terms of output quality.
+      </p>
+
+      <h3 id="exp1-process">Process — From One Prompt to Five</h3>
+
+      <p>
+        The experiment began with a single, comprehensive prompt attempting to describe an entire 12-second sequence across multiple scenes. This produced <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em;background:#eee;padding:0.1em 0.4em;border-radius:3px;">first.mp4</code> — a result that, while recognizable in its aesthetic references, suffered from inconsistencies in motion, character coherence, and temporal continuity.
+      </p>
+
+      <p>
+        The second iteration consolidated the prompt by clarifying the editing structure — naming five distinct scenes within a single clip — while maintaining the same aesthetic parameters. This produced <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em;background:#eee;padding:0.1em 0.4em;border-radius:3px;">second.mp4</code>.
+      </p>
+
+      <p>
+        The third and most developed iteration decomposed the sequence into <strong>five separate prompts</strong>, each targeting one specific 4-second scene (lowriders, basketball, mural, dance cypher, group wide shot), and requested <strong>diegetic sound only</strong> — no music — to allow for post-production audio mixing. Each scene was generated independently, then assembled into <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em;background:#eee;padding:0.1em 0.4em;border-radius:3px;">final.mp4</code>.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">Key discovery — Granularity vs. Coherence</div>
+        <p>Decomposing a long sequence into independent short clips improves the quality of individual scenes but <strong>sacrifices visual coherence</strong>: characters, lighting, camera identity, and location consistency are lost between clips. Each clip belongs to a different "version" of the same imaginary world.</p>
+      </div>
+
+      <h3 id="exp1-prompts">Full Prompts</h3>
+
+      <h4>Prompt 1 — First generation (single prompt, 12s)</h4>
+      <div class="prompt-block">
+        <div class="prompt-label">→ generates first.mp4</div>
+        <pre>Old-school 1990s USA hip-hop music video, gritty street-cypher energy.
+Camera &amp; look: 8mm fisheye lens, extreme wide with strong edge distortion, low-angle handheld camcorder feel, slight VHS grain + scanlines, occasional micro-jitters, high-contrast filmic grade (warm sodium-vapor streetlights, deep shadows, subtle teal highlights).
+Location: nighttime in an urban USA basketball court / alley corner with a chain-link fence and a big graffiti mural (generic shapes/letters, no real tags), wet asphalt reflecting light, light haze in the air.
+Characters: 4 adult men with a classic "gangster / gangsta-rap" vibe—tough, confident swagger—baggy jeans, bomber jackets, bandanas, gold chains, sunglasses; no visible brand logos or readable text.
+Action (one continuous take, choreographed):
+0–4s: wide fisheye, camera close to the dancers' feet then tilts up; they bounce in time and form a tight circle.
+4–9s: the lead dancer steps forward and does sharp popping + a two-step, others hype him up with synchronized head nods and shoulder hits.
+9–12s: quick floorwork spin into a clean freeze pose as the camera pushes in close on the lead dancer's face (fisheye exaggeration), ending on a confident stare to lens.
+Sound (synced audio): instrumental 90s boom-bap beat ~92 BPM, punchy kick + snare, vinyl crackle, short DJ scratch fill near the end, light crowd "hey!" shouts (clean, no profanity).
+Constraints: no weapons, no violence, no drugs, no police, no explicit gang symbols, no real-person likeness, no readable signage/brands.</pre>
+      </div>
+
+      <h4>Prompt 2 — Second generation (structured montage, single clip)</h4>
+      <div class="prompt-block">
+        <div class="prompt-label">→ generates second.mp4</div>
+        <pre>Old-school 1990s USA hip-hop music video montage, filmed on an 8mm fisheye lens. Extreme wide-angle distortion, low-angle handheld camcorder energy, subtle VHS grain + scanlines, punchy contrast, warm streetlight glow, slight motion blur on fast moves. Same neighborhood setting throughout: a city block with a lit outdoor basketball court, chain-link fence, and a permitted community mural wall nearby; light haze in the air; wet pavement reflections.
+
+Cast &amp; vibe: a tight crew of adult men with classic 90s street swagger (baggy jeans, bomber jackets, bandanas, gold chains, sunglasses). Confident "gangsta-rap" attitude without explicit gang symbols. No brand logos or readable text. Energetic crowd extras in the background.
+
+Editing style: 5 distinct scenes in one clip, fast music-video cuts, whip-pans and match-cuts between actions, fisheye always on. Each scene ~2 seconds.
+
+SCENE 1 (0–2s) — Lowriders: Night street curb. Two classic lowriders roll slowly, headlights flaring into the fisheye. One car does a gentle hydraulic bounce as it passes camera; chrome gleams; bass vibrations implied by subtle camera shake.
+
+SCENE 2 (2–4.5s) — Basketball: Smash cut to the outdoor court. Close-to-the-ground fisheye tracking a fast dribble, then a crossover. Cut to a wide fisheye of a clean layup off the glass; teammates react and slap hands.
+
+SCENE 3 (4.5–7s) — Graffiti mural: Whip-pan to the legal mural jam wall. Two artists in gloves and masks paint bold colorful shapes (no real tags, no readable words). Tight fisheye on spray can mist, then a quick reveal of the mural-in-progress under bright work lights.
+
+SCENE 4 (7–10s) — Dance cypher: Match cut on a shoulder turn into a circle of dancers. The lead dancer pops and locks with sharp hits, others hype him up with synchronized steps and head nods. Fisheye pushes in close, exaggerating facial expression and swagger.
+
+SCENE 5 (10–12s) — Group hero moment: Quick cut to a wide fisheye: lowriders in the background cruising past, basketball court lights glowing, mural wall visible, the crew dancing in the foreground. End on a confident freeze pose and direct look into the lens.
+
+Audio (synced): instrumental 90s boom-bap ~92 BPM, punchy kick/snare, vinyl crackle, short DJ scratch fill near the end, light crowd "hey!" shouts (clean, no profanity).
+
+Constraints: no weapons, no violence, no drugs, no police, no explicit gang insignia, no real-person likeness, no readable signage/brands.</pre>
+      </div>
+
+      <h4>Prompt 3 — Final generation (5 independent clips)</h4>
+      <div class="prompt-block">
+        <div class="prompt-label">→ Clip 1 — Lowriders (4s)</div>
+        <pre>Old-school 1990s USA hip-hop music video. 8mm camcorder + fisheye lens with strong edge distortion, VHS grain and scanlines, handheld low-angle swagger, warm sodium streetlights, wet asphalt reflections, light haze.
+
+Location continuity: same neighborhood block all night: curb beside an outdoor basketball court and a nearby community mural wall (no readable text).
+
+Characters: same crew of adult men in the area with a classic "gangsta-rap" look (baggy jeans, bomber jackets, bandanas, gold chains, sunglasses), tough confident swagger without explicit gang symbols; no brand logos; no readable signage.
+
+Action (0.0–4.0s):
+0.0–1.5: Two classic lowriders cruise slowly past camera; headlights bloom into lens.
+1.5–3.0: One car does a smooth hydraulic bounce (gentle, controlled), chrome gleaming.
+3.0–4.0: Camera dips super low near the spinning whitewall tire as it rolls by; quick whip-pan ending on the crew watching and nodding.
+
+Sound: diegetic only—engine rumble, tire hiss on wet pavement, distant crowd murmur; no music (I'll add a single track in the edit).
+Constraints: no weapons, no violence, no drugs, no police.</pre>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">→ Clip 2 — Basketball (4s)</div>
+        <pre>Same 90s USA hip-hop video aesthetic: fisheye, VHS/8mm texture, handheld low-angle energy, warm court lights, chain-link fence bokeh, wet ground reflections.
+
+Location &amp; continuity: same court on the same block; same crew visible on sidelines.
+
+Action (0.0–4.0s):
+0.0–1.2: Extreme low fisheye tracking a fast dribble approaching camera.
+1.2–2.6: Sharp crossover (ball snaps left-right), defender's shoes skid slightly.
+2.6–4.0: Clean layup off the glass; quick reaction—teammates clap and slap hands.
+
+Sound: ball bounce, sneaker squeaks, rim/backboard hit, crowd "hey!" (clean). No music.
+Constraints: no fighting, no injuries, no trash talk text.</pre>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">→ Clip 3 — Legal mural / graffiti (4s)</div>
+        <pre>Same old-school 90s USA hip-hop music video look: fisheye, VHS scanlines, gritty handheld, warm work-lights, aerosol mist visible in the haze.
+
+Setting: a clearly permitted community mural wall (authorized painting, not vandalism). The mural is bold abstract shapes and colors—no words, no tags, no readable text.
+
+Action (0.0–4.0s):
+0.0–1.0: Tight fisheye close-up of a spray can; paint hiss and mist plume.
+1.0–2.4: Whip-pan reveal: two artists paint geometric color blocks, clean lines, layered gradients.
+2.4–4.0: They step back to admire; one quick fist-bump; camera pushes in on fresh paint texture.
+
+Sound: spray hiss, light chatter, distant car pass-by. No music.
+Constraints: no illegal trespassing vibe, no real-world logos or recognizable tags.</pre>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">→ Clip 4 — Dance cypher (4s)</div>
+        <pre>Same 90s USA hip-hop video aesthetic: 8mm fisheye, heavy lens distortion, handheld bounce, warm streetlights, VHS grain/scanlines, high-contrast grade.
+
+Characters: same adult crew—tough, confident swagger, "gangsta-rap" styling without explicit gang symbols.
+
+Action (0.0–4.0s):
+0.0–1.0: Camera starts at feet—syncopated bounce steps in a tight circle.
+1.0–3.2: Lead dancer steps forward: sharp popping + two-step + shoulder hits; others hype with synchronized nods and small steps.
+3.2–4.0: Quick half-spin into a clean freeze; direct confident stare into lens (fisheye exaggeration).
+
+Sound: stomps, clothing rustle, crowd "hey!" (clean). No music.
+Constraints: no violence, no intimidation toward camera.</pre>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">→ Clip 5 — Group wide shot (4s)</div>
+        <pre>Final montage capstone shot—same old-school 90s USA hip-hop look: fisheye, VHS/8mm texture, handheld but readable framing, warm sodium lights, haze, wet reflections.
+
+Wide composition (single shot): In one fisheye frame you can see the whole block:
+Left: the lit basketball court with players still moving.
+Right: the legal mural wall with painters finishing details.
+Background: a lowrider cruises through slowly (controlled, safe).
+Foreground: the main crew dancing and posing.
+
+Action (0.0–4.0s):
+0.0–2.0: Slow handheld push-in from wide; basketball play and mural painting both visible.
+2.0–3.2: Lowrider glides behind; crew hits a synchronized step.
+3.2–4.0: Everyone lands a final confident pose; hold for a "poster frame" ending.
+
+Sound: ambient neighborhood bed only. No music.
+Constraints: no weapons, no violence, no drugs, no police, no readable signage/brands.</pre>
+      </div>
+
+      <h3 id="exp1-results">Results</h3>
+      <div class="video-row">
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-hiphop/first.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generation 1 — Single prompt</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-hiphop/second.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generation 2 — Structured montage prompt</div>
+        </div>
+      </div>
+      <div class="video-container">
+        <video controls preload="metadata">
+          <source src="OpenAI-hiphop/final.mp4" type="video/mp4">
+        </video>
+        <div class="video-caption">Generation 3 — Five independent clips assembled</div>
+      </div>
+
+      <p>
+        The results across all three generations remain identifiable as AI-produced. The primary failure point is <strong>human figure generation</strong>: body proportions shift between frames, movement patterns are irregular and lack the rhythmic specificity of trained dancers, and faces show the characteristic instability of current diffusion-based models under motion. The aesthetic references (VHS grain, fisheye distortion, warm color grading) are reproduced with reasonable fidelity, but they cannot compensate for the fundamental weakness in human motion synthesis.
+      </p>
+
+      <p>
+        The progression from Generation 1 to Generation 3 illustrates a key tradeoff in AI video production: <strong>precision scales with prompt granularity, but coherence degrades when generation is fragmented</strong>. A single character looks different across the five independently generated clips; the lighting shifts; the location drifts. These inconsistencies — invisible in a single clip — become disruptive at the edit stage.
+      </p>
+    </section>
+
+    <!-- 04 EXPERIMENT II -->
+    <section id="experiment-2">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Experiment II — Dreaming in Video</h2>
+      </div>
+
+      <p>
+        <span class="tag">Dream transcription</span>
+        <span class="tag">OpenAI Whisper / gpt-4o-transcribe</span>
+        <span class="tag">Personal material</span>
+        <span class="tag">Pipeline</span>
+      </p>
+
+      <p>
+        The second experiment emerged from a different kind of discovery: revisiting voice memos recorded immediately upon waking — a habit kept sporadically as a way of capturing dreams before they dissolve. The question became: could this raw, semi-conscious spoken material become the source data for AI-generated video?
+      </p>
+
+      <p>
+        This experiment is also a direct reaction to the limitations of Experiment I. Text-to-video generation produced realistic-looking scenes from descriptive prompts. The question naturally arose: <em>what happens when the source material is not a polished description but a disorganized, first-person, spoken account of something inherently non-visual?</em>
+      </p>
+
+      <h3 id="exp2-pipeline">The Production Pipeline</h3>
+
+      <p>The pipeline developed for this experiment has four stages:</p>
+
+      <div class="pipeline">
+        <div class="pipe-step">Voice memo<span>.m4a recording at wake-up</span></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">Transcription<span>gpt-4o-transcribe API</span></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">Visual translation<span>ChatGPT prompt rewrite</span></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">Sora 2 generation<span>Simple + cinematic prompt</span></div>
+      </div>
+
+      <p>
+        The critical step is the third: <strong>converting a spoken dream narrative into a visual language that Sora 2 can work with</strong>. A raw transcription cannot be fed directly into a video generation model — it is a first-person account structured around memory and narrative, not visual space and motion. The translation protocol, developed iteratively, follows a fixed schema: subject, setting, action, transformation, mood, visual style, camera movement, lighting, color palette, and audio.
+      </p>
+
+      <p>
+        For each dream, two levels of prompt were produced — a simple version (prioritizing clarity and stability) and a cinematic version (adding texture, camera language, and emotional detail). Where a dream contained multiple distinct moments, a three-shot storyboard structure was also produced.
+      </p>
+
+      <p>The transcription script (included in full in the Appendix) uses the <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em;background:#eee;padding:0.1em 0.4em;border-radius:3px;">gpt-4o-transcribe</code> model with a custom prompt instructing it to preserve strange imagery, proper nouns, natural punctuation, and meaningful hesitations — all of which carry interpretive weight in dream narration.</p>
+
+      <h3 id="exp2-dreams">The Three Dreams</h3>
+
+      <!-- Dream 1: Drake -->
+      <h4>Dream 1 — Weekend with Drake</h4>
+
+      <div class="transcription-block">
+        <div class="t-label">Voice transcription (recorded at wake-up)</div>
+        <p>Petit rêve là, je suis avec les gars de la fac, Max, Nathan, Yass et tout. Et en plus, je sais pas pourquoi, y a Drake. Mais genre là, Drake en légende comme ça, pose avec nous, mais genre chill quoi. Et genre il passe le week-end avec nous, genre c'est prévu. Et du coup on fait plein de trucs et tout et à un moment genre je lui fais écouter de la musique, genre je lui fais écouter du Naps et tout. Et il kiffe et tout, c'est trop trop trop drôle.</p>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-label">Sora simple prompt</div>
+        <pre>A cinematic dream scene of a group of college friends hanging out together during a relaxed weekend in a student apartment. Drake is casually with them, smiling and acting like part of the friend group. Everyone is joking, talking, and chilling on couches in a warm, messy apartment. One friend plays French rap music for Drake on a speaker, and Drake laughs and genuinely enjoys it. Funny, surreal but natural mood. Handheld camera, warm indoor lighting, relaxed pacing, intimate group shots, soft background chatter and laughter.</pre>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-label">Sora cinematic prompt</div>
+        <pre>A dreamlike but realistic cinematic scene inside a cozy student apartment during a weekend with friends. The video opens with a clear medium close-up of Drake, instantly recognizable, sitting casually in the middle of a small group of college-aged friends in a warm, slightly messy living room. Drake has a neatly groomed beard, distinctive hairstyle, subtle luxury streetwear, chains, and a calm confident smile. He is clearly the visual focus of the scene.
+
+Around him, a few friends joke, lounge on couches, and talk in a playful, familiar atmosphere. Bags, snacks, jackets, and half-finished drinks are scattered around the apartment. The key moment is when one friend excitedly plays French rap music for Drake on a Bluetooth speaker. Drake listens, starts nodding along, laughs, and looks genuinely impressed while the whole group reacts with laughter.
+
+Make Drake visually prominent and consistently identifiable throughout the clip. Keep him near the center of the frame in the most important shots.
+
+Visual style: cinematic realism with subtle dreamlike softness.
+Camera: begin with a medium close-up reveal of Drake, then slow handheld movement drifting through the apartment, alternating between wide group shots and close reaction shots, always returning to Drake's face.
+Pacing: relaxed and natural, like a lived-in weekend memory.
+Lighting: warm late-afternoon sunlight mixed with soft apartment lamps.
+Color palette: warm amber, beige, faded denim, soft brown, muted black.
+Audio: casual overlapping conversation, laughter, soft room tone, Bluetooth speaker music, natural indoor reverb.
+Keep the scene coherent, intimate, playful, and visually authentic.</pre>
+      </div>
+
+      <div class="video-container">
+        <video controls preload="metadata">
+          <source src="OpenAI-reves/videos/Drake.mp4" type="video/mp4">
+        </video>
+        <div class="video-caption">Dream 1 — Weekend with Drake — generated output</div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Content moderation encounter</div>
+        <p>Sora 2's safety guardrails prevented the generation of Drake's actual face and likeness. The model systematically avoided rendering a recognizable version of the artist, producing instead a generic figure. This directly undermined the central comedic and surreal logic of the dream — the absurdity depended entirely on his specific presence. It is a clear demonstration of where platform-level content policy intersects with creative practice, and raises broader questions about the scope of "likeness protection" in generative AI systems.</p>
+      </div>
+
+      <!-- Dream 2: USA -->
+      <h4>Dream 2 — Trip to the United States</h4>
+
+      <div class="transcription-block">
+        <div class="t-label">Voice transcription (recorded at wake-up)</div>
+        <p>Je suis aux États-Unis avec Tom, Iliès, Maxime, Léo et Arthur. Et genre en fait, on est dans des endroits trop bizarres. On voit des trucs trop bizarres à chaque fois, tout le temps quand on marche et tout. Et du coup là, on vient de se faire agresser. Tom, il a pris un coup de couteau au visage. Et du coup, ils nous ont demandé nos portefeuilles, nos chaussures. Voilà.</p>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-label">Sora simple prompt</div>
+        <pre>A surreal cinematic scene of a group of young friends walking through strange urban streets in the United States at night. The city feels distorted and unsettling, with bizarre signs, unusual buildings, and eerie details everywhere they look. The group suddenly stops after being robbed in the street, shocked and disoriented, while one friend has a visible injury on his face. The attackers take their wallets and shoes. Tense, dreamlike, unsettling mood. Handheld camera, cold neon lighting, urban night ambience, nervous pacing.</pre>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-label">Sora cinematic prompt</div>
+        <pre>A dreamlike but realistic cinematic scene set in a strange American city at night. A group of young male friends walks together through unsettling urban streets filled with bizarre visual details: distorted storefronts, flickering neon signs, empty intersections, unusual buildings, and uncanny background figures. Everything feels slightly wrong, as if the city is shifting into a surreal nightmare.
+
+The friends keep walking and looking around, confused by the strange things they see. The scene then cuts to the immediate aftermath of a violent street robbery. The group stands frozen in shock under cold streetlights. One friend, Tom, has a visible facial injury. The attackers have just demanded their wallets and their shoes. The friends are tense, silent, stunned, and disoriented.
+
+Visual style: cinematic realism with surreal urban distortion.
+Camera: nervous handheld camera, moving with the group while walking, quick glances toward strange visual details, then tighter close-ups on faces after the attack.
+Pacing: slow tension building, then abrupt shock and suspended silence.
+Lighting: cold neon signs, harsh streetlights, deep shadows, dirty urban reflections.
+Color palette: blue-gray, sodium yellow, muted concrete, dark red, neon green accents.
+Audio: distant traffic, footsteps on pavement, tense breathing, scattered voices, city hum, then a stunned silence after the robbery.</pre>
+      </div>
+
+      <div class="video-container">
+        <video controls preload="metadata">
+          <source src="OpenAI-reves/videos/Balade_au_US.mp4" type="video/mp4">
+        </video>
+        <div class="video-caption">Dream 2 — Trip to the United States — generated output</div>
+      </div>
+
+      <!-- Dream 3: JO -->
+      <h4>Dream 3 — Reinvented Winter Olympics</h4>
+
+      <div class="transcription-block">
+        <div class="t-label">Voice transcription (recorded at wake-up)</div>
+        <p>J'ai fait un rêve, en fait les JO sont en France et du coup j'y suis, mais dans l'orga je crois. Et genre en gros, premier truc, c'est des voitures, des genres de Formule 1, mais en gros elles ont une pince à l'avant qui leur permet de faire des trucs stylés, genre de se retourner, plein de trucs et tout. Après c'était du skate, mais un skate un peu différent aussi, et après c'était du ski, mais du ski différent aussi. En fait j'ai tout réinventé dans ma tête les sports d'hiver... et pourquoi il y avait la voiture dans les sports d'hiver, je sais pas... mais c'était bien. Et le ski c'est celui que j'ai regardé le plus longtemps je crois, et genre à un moment en gros il y a une piste et en fait ça descend, descend, descend, et si tu prends pas la descente à fond, bah la remontée elle est impossible. Et en fait il y a des gens qui allaient tomber et genre le champion olympique, je sais pas pourquoi il y avait du monde sur la piste alors que c'était les jeux olympiques quoi. Et du coup on a dû mettre les skis sur la tête, mais c'est pas vraiment des skis en fait, genre c'est trop bizarre, on aurait dit une chaise, mais après c'était des skis, fin trop bizarre.</p>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-label">Sora simple prompt</div>
+        <pre>A surreal cinematic scene set during a reinvented Winter Olympics in France. Futuristic snow sports are being performed in a large Olympic venue: Formula 1-style cars with mechanical claws at the front flip and perform impossible tricks on ice, while strange redesigned skate and ski events unfold. The main focus is a dramatic ski slope that drops steeply downward, where athletes must take the descent at full speed or they cannot make the climb back up. The competitors wear bizarre ski equipment that first looks like chairs and then functions like skis. Spectacular, absurd, futuristic mood. Wide stadium shots, aerial views, fast motion, cold mountain light, crowd noise, Olympic atmosphere.</pre>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-label">Sora cinematic prompt</div>
+        <pre>A dreamlike but realistic cinematic scene set during a strange reimagined Winter Olympics in France. The Olympic venue is built in a snowy mountain landscape with futuristic architecture, huge screens, stadium lights, packed crowds, and dramatic competition zones. Each event looks like a surreal reinvention of winter sports: Formula 1-style cars race across snow and ice, each one equipped with a mechanical claw on the front that lets the vehicle flip, pivot, and perform impossible acrobatic maneuvers. Nearby, an altered version of skateboarding takes place on icy terrain, followed by bizarre skiing events unlike any real Olympic sport.
+
+The central event is a massive ski slope with an extreme downward plunge. The slope drops so far and so sharply that athletes must commit to the descent at full speed, otherwise the climb back up becomes impossible. The track feels dangerous and spectacular, with people strangely standing too close to the course as competitors rush past. At the most surreal moment, the athletes place strange ski equipment on their heads: objects that initially resemble chairs, but then somehow function as skis within the logic of the event.
+
+Visual style: cinematic realism mixed with absurd futuristic sports design.
+Camera: sweeping aerial shots of the Olympic complex, low tracking shots beside the clawed racing cars, fast dynamic cuts between events, then dramatic long-lens shots and slow motion on the impossible ski slope.
+Pacing: escalating spectacle, energetic and unpredictable, with moments of suspended tension on the slope.
+Lighting: bright alpine daylight, reflective snow glare, cool shadows, stadium spotlights and LED accents.
+Color palette: bright snow white, icy blue, metallic silver, racing red, matte black, neon display lights.
+Audio: roaring crowd, stadium announcements, mechanical racing sounds, wind over the slopes, scraping on snow, sudden gasps from spectators, global Olympic event atmosphere.</pre>
+      </div>
+
+      <div class="video-container">
+        <video controls preload="metadata">
+          <source src="OpenAI-reves/videos/JO.mp4" type="video/mp4">
+        </video>
+        <div class="video-caption">Dream 3 — Reinvented Winter Olympics — generated output</div>
+      </div>
+
+      <h3 id="exp2-limits">Results and Limitations</h3>
+
+      <p>
+        The results of Experiment II are disappointing relative to the ambition of the methodology. While the translation pipeline functions well at the conceptual level — converting first-person dream narration into structured cinematic prompts — the generated videos remain unconvincing. Human figure synthesis continues to be the primary failure point: group dynamics, facial expressivity, and natural physical interaction are poorly reproduced by the model.
+      </p>
+
+      <p>
+        More fundamentally, this experiment surfaced a question about <strong>the gap between narrative logic and visual logic</strong>. Dreams are organized around meaning, feeling, and association — not space and motion. Even after systematic translation, some of their most important qualities (the mundane impossibility of Drake's presence, the escalating wrongness of a surreal American city) proved difficult to encode in a form that Sora 2 could render convincingly.
+      </p>
+    </section>
+
+    <!-- 05 EXPERIMENT III -->
+    <section id="experiment-3">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Experiment III — The Unrealistic as Reference</h2>
+      </div>
+
+      <p>
+        <span class="tag">Image-to-video</span>
+        <span class="tag">Pinterest reference</span>
+        <span class="tag">Minimal animation</span>
+        <span class="tag">Surrealism</span>
+      </p>
+
+      <p>
+        The third experiment was born directly from dissatisfaction with the previous two. The video outputs from Experiments I and II were unconvincing primarily because they attempted to generate <em>realistic-looking humans performing realistic actions</em> — a domain where current AI video models still produce visible artifacts. A new question emerged: <strong>what if the source material was already surreal?</strong>
+      </p>
+
+      <p>
+        If the reference image already contains something impossible — a giant fish floating through a city, woodlice crawling across a surreal moss landscape, a highway interchange melting into impossible geometry — then the model's output can be evaluated on different terms. The standard of realism shifts. Artifacts become part of the visual logic. The question is no longer "does this look like real life?" but "does this look like this specific image, moving?"
+      </p>
+
+      <h3 id="exp3-method">Methodology</h3>
+
+      <p>
+        Reference images were sourced from Pinterest — selected for their strong visual identity, clear composition, and already-strange atmosphere. Before writing any prompt, each image was analyzed along five axes:
+      </p>
+
+      <ol style="padding-left:1.5rem;margin-bottom:1.2rem;max-width:var(--max-w);">
+        <li style="margin-bottom:0.5rem;color:var(--text-light);">What is the primary subject?</li>
+        <li style="margin-bottom:0.5rem;color:var(--text-light);">What is the dominant atmosphere?</li>
+        <li style="margin-bottom:0.5rem;color:var(--text-light);">What is the ideal minimal movement?</li>
+        <li style="margin-bottom:0.5rem;color:var(--text-light);">What must absolutely be preserved?</li>
+        <li style="margin-bottom:0.5rem;color:var(--text-light);">What must be explicitly forbidden?</li>
+      </ol>
+
+      <p>
+        Prompts were built around four operational principles: <strong>preserve the frame</strong> (fixed or near-fixed camera), <strong>minimize motion</strong> (animate as few elements as possible), <strong>maintain internal logic</strong> (impossible scenarios with normal behavior), and <strong>use negative constraints</strong> (explicit prohibition of added elements, fast motion, camera cuts, deformation, and chaotic behavior). When initial results were insufficient, iteration targeted a single parameter at a time — more glitch, slower motion, stricter camera lock — rather than rewriting the whole prompt.
+      </p>
+
+      <h3 id="exp3-works">Works</h3>
+
+      <!-- Cloportes -->
+      <h4>1 — Woodlice Garden (PS1 Aesthetic)</h4>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <img src="OpenAI-unrealistic/images-ref/cloportes.jpg" alt="Reference image: surreal moss landscape with woodlice">
+          <div class="compare-label">Reference image</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-unrealistic/videos/cloportes.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generated video</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">Full prompt</div>
+        <pre>Use the uploaded image as the main visual reference and preserve the original composition, soft foggy atmosphere, strange scale, and dreamy uncanny mood.
+
+A surreal macro landscape covered in dense green moss under a pale blue cloudy sky. Giant white woodlice slowly crawl across the mossy ground among scattered cucumber slices and orange vegetable discs, with a few tall flowers rising in the background. The world feels miniature and enormous at the same time, like a strange forgotten garden dream.
+
+Camera: slow cinematic forward creep at ground level, very subtle dolly-in, low angle, shallow parallax, no fast motion, no cuts.
+
+Motion:
+- the woodlice move very slowly and naturally, crawling with gentle leg motion
+- a few antennae twitch delicately
+- the moss softly ripples in the breeze
+- the flowers sway slightly in the background
+- light fog drifts slowly through the scene
+- the clouds move almost imperceptibly
+- tiny glistening moisture on the moss catches the light
+
+Style: eerie, dreamy, organic, soft-focus surrealism, retro low-resolution texture, slightly VHS-like, uncanny but calm, poetic, strange naturalism, muted highlights, humid atmosphere, highly detailed moss texture, gentle bloom.
+
+Lighting: diffused daylight, soft misty glow, overcast brightness, humid garden light.
+
+Mood: mysterious, liminal, peaceful but unsettling, alien garden, surreal nature documentary.
+
+Keep the original image identity and composition. Preserve the strange atmosphere. No aggressive movement, no horror transformation, no new creatures, no fast camera motion, no scene cuts, no deformation, no extra limbs, no melting, no text.</pre>
+      </div>
+
+      <!-- Poisson -->
+      <h4>2 — The Flying Fish</h4>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <img src="OpenAI-unrealistic/images-ref/poisson.jpg" alt="Reference image: giant fish floating in city">
+          <div class="compare-label">Reference image</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-unrealistic/videos/poisson.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generated video</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">Full prompt</div>
+        <pre>Use the uploaded image as the main visual reference and preserve the original composition, lighting, urban night atmosphere, and surreal dreamlike mood.
+
+A giant silver fish floats through a modern city plaza at night, suspended in the air between illuminated office buildings and a glass-covered station. The fish moves slowly and gracefully as if swimming through invisible water, with gentle fin motion, subtle tail movement, and slight body rotation. Below, people continue living normally: pedestrians walk calmly, a few wait at the bus stop, others cross the plaza, all behaving naturally and casually, as if the giant floating fish is an ordinary part of city life.
+
+Camera: slow cinematic handheld-style drift or very gentle dolly shot, maintaining the framing and realism of the original image. Slight natural motion, no fast camera movement, no cuts.
+
+Motion:
+- the fish swims slowly through the air with soft, realistic fin and tail movement
+- its body subtly shimmers in the city lights
+- the fish slightly changes direction as if gliding through an unseen current
+- pedestrians walk normally, some talking, some waiting, some passing by without reacting dramatically
+- distant city lights flicker softly
+- subtle movement in reflections on the glass buildings
+- faint night haze and glow around streetlights
+
+Style: surreal urban realism, dreamy, strange but believable, soft-focus night photography, slightly grainy, atmospheric, cinematic, calm, uncanny, poetic.
+
+Lighting: strong nighttime city lights, glowing windows, soft halos around lamps, reflective highlights on the fish, deep black sky.
+
+Mood: mysterious, calm, surreal, everyday life mixed with impossible imagery, quiet wonder, dreamlike city atmosphere.
+
+Keep the original image identity and atmosphere. The people should act naturally and normally, not panic, not stare excessively, not run. No chaos, no horror, no aggressive motion, no scene cuts, no deformation, no extra animals, no text changes.</pre>
+      </div>
+
+      <!-- Licorne et méduses -->
+      <h4>3 — Unicorn and Jellyfish (Vertical Diptych)</h4>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <img src="OpenAI-unrealistic/images-ref/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B8%20%D0%B8%20%D1%83%D1%87%D0%B5%D0%B1%D0%B0.jpg" alt="Reference image: diptych with jellyfish and unicorn">
+          <div class="compare-label">Reference image</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-unrealistic/videos/licorneEtm%C3%A9duses.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generated video</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">Full prompt</div>
+        <pre>Use the uploaded image as the main visual reference and preserve the original dreamy, snowy, flash-lit, uncanny atmosphere.
+
+This is a single composition made of two clearly separated stacked worlds, like a vertical diptych. The top half and the bottom half must remain two distinct universes with a clean visual separation. Do not blend them together, do not morph one into the other, do not create transitions between them.
+
+TOP HALF:
+A surreal winter forest at night covered in deep snow. Soft glowing pink jellyfish float gently through the cold air between the trees, as if they belong naturally to this frozen woodland. Snow falls slowly. The jellyfish drift lightly and gracefully, with delicate tentacles moving softly. Their movement is subtle, calm, and weightless. The forest remains still, eerie, silent, and magical.
+
+BOTTOM HALF:
+A white winged unicorn stands in a snowy open landscape near a frozen shoreline under a faint rainbow-like halo in the sky. The unicorn lowers its head and gently grazes on sparse winter grass emerging through the snow. Its movement is calm and natural: small head motions, subtle breathing, slight body shifts, soft tail movement, minimal wing adjustment. The scene remains quiet, sacred, and dreamlike.
+
+Camera:
+Keep the original split composition. Static or almost static camera. Very subtle cinematic motion only. No cuts, no reframing that destroys the two-world layout.
+
+Motion:
+- top half: jellyfish float slowly in the air, tentacles trailing softly, snow drifting gently, faint movement in the trees
+- bottom half: unicorn calmly grazes on visible grass peeking through the snow, with natural small head and neck movements, subtle breathing, slight tail movement
+- both worlds remain slow, serene, and independent from each other
+
+Style: surreal winter dream, soft flash photography, liminal, ethereal, mysterious, gentle bloom, slightly grainy, nocturnal, magical realism, quiet and uncanny.
+
+Lighting: cold snowy night light with soft glowing highlights, flash-lit atmosphere, gentle luminous haze, pale reflections on snow.
+
+Mood: strange, peaceful, sacred, dreamlike, isolated, beautiful, eerie.
+
+Important:
+The top and bottom are two distinct worlds in the same frame.
+No blending between scenes. No transition from jellyfish world to unicorn world.
+No new creatures. No aggressive movement. No horror. No scene cuts. No deformation.
+Preserve the original composition and atmosphere.</pre>
+      </div>
+
+      <!-- Ordinateurs -->
+      <h4>4 — Snowy Computers</h4>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <img src="OpenAI-unrealistic/images-ref/Quick%20Saves.jpg" alt="Reference image: CRT computers in the snow">
+          <div class="compare-label">Reference image</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-unrealistic/videos/ordinateurs.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generated video</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">Full prompt</div>
+        <pre>Use the uploaded image as the main visual reference and preserve the original composition, foggy winter atmosphere, and eerie abandoned-computer aesthetic.
+
+A static wide shot of an outdoor snowy courtyard beside a pale building, filled with old CRT computers placed on desks and towers directly in the snow. In the background, a glass greenhouse structure is barely visible through heavy fog. The scene feels empty, cold, silent, and liminal.
+
+Camera: completely static locked-off camera, no pan, no tilt, no zoom, no dolly, no cuts.
+
+Action: the computers power on one by one, slowly and irregularly, across the snowy courtyard. Each screen comes to life with a soft CRT glow, flicker, scanlines, and boot-up light. After turning on, the monitors begin showing computer errors, warning windows, system failures, glitchy text, frozen blue screens, terminal errors, corrupted startup messages, and blinking alert boxes. The errors should feel old, uncanny, and realistic, like obsolete machines malfunctioning in the cold.
+
+Timing: the power-on sequence should happen gradually, one by one, spreading through the frame over time, not all at once.
+
+Motion:
+- static environment
+- faint screen flicker on each monitor
+- subtle CRT glow reflecting in the fog
+- very light snowfall or drifting mist
+- occasional tiny glitch flickers on some screens
+- no movement of the desks or computers
+- no people present
+
+Style: liminal, surreal realism, abandoned technology, cold winter atmosphere, analog horror without becoming too aggressive, quiet and haunting, pale colors, soft fog, old CRT textures, subtle grain.
+
+Lighting: soft overcast winter daylight, dense mist, muted whites and grays, dim phosphorescent screen glow, cold blue-gray atmosphere.
+
+Mood: strange, empty, unsettling, quiet, melancholic, mysterious.
+
+Important: keep the exact framing and static camera. Preserve the original image identity. No characters. No fast motion. No camera shake. No scene cuts. No dramatic horror creatures. No explosions. No deformation of the computers. Only the computers turning on one by one and displaying errors.</pre>
+      </div>
+
+      <!-- Roads -->
+      <h4>5 — Warped Roads</h4>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <img src="OpenAI-unrealistic/images-ref/roads.jpg" alt="Reference image: warped highway interchange">
+          <div class="compare-label">Reference image</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-unrealistic/videos/roads.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generated video</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">Full prompt</div>
+        <pre>Use the uploaded image as the main visual reference and preserve the original aerial perspective, highway interchange layout, and extreme road deformation.
+
+A surreal overhead view of a multilane highway interchange in daylight. The roads are dramatically warped, bent, melted, and twisted into impossible flowing shapes, but traffic continues moving across them as if this distorted infrastructure were completely normal. Cars drive forward steadily along the deformed lanes, following the curves and warped surfaces naturally and smoothly.
+
+Camera: high aerial view, fixed or nearly fixed camera, very subtle drift only, no fast movement, no cuts.
+
+Motion:
+- cars move continuously along the distorted roads
+- vehicles follow the twisted lanes smoothly and believably
+- some cars enter and exit the frame naturally
+- traffic remains calm and ordinary, with no crashes or panic
+- the road itself stays visibly deformed and impossible-looking
+- slight shimmer or heat-haze can enhance the surreal atmosphere
+
+Style: surreal urban realism, uncanny infrastructure, impossible highway geometry, dreamlike but believable, daytime satellite-view feeling, clean daylight, photorealistic motion with bizarre architecture.
+
+Lighting: natural daylight, clear visibility, realistic road shadows, bright outdoor atmosphere.
+
+Mood: strange, hypnotic, unsettling, calm, surreal, like a real city with broken physics.
+
+Important: preserve the original composition and aerial framing. Keep the road visibly warped and distorted. The cars must continue driving normally on the deformed road. No accidents. No panic. No collapsing bridge. No explosions. No extra objects. No scene cuts. No text.</pre>
+      </div>
+
+      <!-- Nuages glitch -->
+      <h4>6 — Glitch Clouds</h4>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <img src="OpenAI-unrealistic/images-ref/Stylize%20%C3%89pingl%C3%A9.jpg" alt="Reference image: storm clouds">
+          <div class="compare-label">Reference image</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-unrealistic/videos/clouds.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generated video</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">Full prompt</div>
+        <pre>Use the uploaded image as the main visual reference and preserve the original composition: dramatic storm clouds, bright sky openings, dark cloud masses, and tree silhouettes at the bottom of the frame.
+
+Create a static locked-off shot with no camera movement. The clouds move clearly from right to left across the sky.
+
+Add a much stronger and more visible glitch effect than usual. The sky and clouds should be heavily corrupted by horizontal digital distortion: long scanline smears, repeated horizontal tearing, strong image displacement, duplicated cloud fragments, sideways stretching, broken cloud edges, layered digital bands, and aggressive flickering glitches. The distortion should feel intense, frequent, and visually dominant, as if the sky itself is malfunctioning.
+
+The glitch must stay integrated into the clouds and bright sky areas, not as a full-screen overlay. The result should still feel like a real storm sky being digitally broken apart in real time.
+
+Style: surreal atmospheric photography, intense glitch art, stormy, uncanny, cinematic, dreamlike, corrupted weather recording.
+
+Lighting: natural daylight through storm clouds, bright glowing whites, deep grays, subtle blue tones, strong contrast.
+
+Mood: eerie, unstable, hypnotic, ominous, beautiful, surreal.
+
+Important: completely static camera. Clouds move from right to left. Significantly increase the amount of glitch. Make the glitch strong, frequent, and obvious. Preserve the original framing and sky composition. No cuts. No camera shake. No new objects. No text. No people. Keep the trees mostly still.</pre>
+      </div>
+
+      <!-- sdbpoissons -->
+      <h4>7 — Fish in Interior Space</h4>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <img src="OpenAI-unrealistic/images-ref/Perspective%20%C3%A9pingl%C3%A9e.jpg" alt="Reference image: fish in interior space">
+          <div class="compare-label">Reference image</div>
+        </div>
+        <div class="compare-item">
+          <video controls preload="metadata">
+            <source src="OpenAI-unrealistic/videos/sdbpoissons.mp4" type="video/mp4">
+          </video>
+          <div class="compare-label">Generated video</div>
+        </div>
+      </div>
+
+      <p>
+        The results of Experiment III mark a significant qualitative leap from the previous two experiments. The surrealist reference images already contain an internal visual logic that Sora 2 can maintain and animate, rather than construct from scratch. Movement is convincing precisely because it follows a limited, clearly defined script: the fish swims, the computers boot up, the cars drive. The impossible context is pre-established — the model does not need to invent it.
+      </p>
+    </section>
+
+    <!-- 06 ANALYSIS -->
+    <section id="analysis">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Cross-Experiment Analysis</h2>
+      </div>
+
+      <h3>The Human Figure Problem</h3>
+      <p>
+        The most consistent limitation across all three experiments is the synthesis of human figures in motion. Whether generating dancers in a hip-hop cypher, college friends laughing in an apartment, or Olympic athletes, Sora 2 produces characters whose movement patterns, proportions, and facial expressions remain visually unstable. Limbs shift between frames; crowds homogenize into generic masses; facial expressions lack specificity. This is not a prompting failure — it is a fundamental constraint of the current generation of diffusion-based video models when dealing with complex articulated motion in social or interactive contexts.
+      </p>
+
+      <h3>The Realism Paradox</h3>
+      <p>
+        Experiment III produces the most perceptually convincing results — and its source material is the most deliberately unreal. This apparent contradiction resolves when we consider what "convincing" means in each context. In Experiments I and II, the target was <em>documentary realism</em>: the viewer compares the output against their experience of actual people, actual cities, actual sports events. Any deviation is a failure. In Experiment III, the target is <em>internal consistency</em>: the viewer evaluates whether the animation is faithful to the logic of the reference image. When a giant fish glides through a city plaza with the unhurried motion of something swimming through water, the scene is convincing — not because it looks like reality, but because it behaves according to its own rules.
+      </p>
+
+      <p>
+        This suggests a practical principle: <strong>AI video generation currently produces more credible output when it is not constrained by real-world physical plausibility</strong>. Surrealist, abstract, or fantastical content sidesteps the model's weaknesses. It also raises a more unsettling question.
+      </p>
+
+      <h3>Text-Only vs. Image-Guided Generation</h3>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Text-only (Exp. I &amp; II)</th>
+            <th>Image-guided (Exp. III)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Composition control</td>
+            <td>Low — model interprets freely</td>
+            <td>High — reference locks framing</td>
+          </tr>
+          <tr>
+            <td>Atmosphere fidelity</td>
+            <td>Approximate</td>
+            <td>Strong — inherits image mood</td>
+          </tr>
+          <tr>
+            <td>Human figure quality</td>
+            <td>Poor</td>
+            <td>Avoided (no humans in Exp. III)</td>
+          </tr>
+          <tr>
+            <td>Perceptual credibility</td>
+            <td>Low (AI artifacts visible)</td>
+            <td>High (especially non-human subjects)</td>
+          </tr>
+          <tr>
+            <td>Creative iteration</td>
+            <td>Full rewrite required</td>
+            <td>Single-parameter adjustment</td>
+          </tr>
+          <tr>
+            <td>Narrative capacity</td>
+            <td>Medium (sequence possible)</td>
+            <td>Low (single moment extended)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Sora 2 and the Competitive Landscape</h3>
+      <p>
+        These experiments were conducted with direct API access to Sora 2. Despite this advantage, an honest assessment is that Sora 2 currently lags behind competing models — notably Kling, Runway Gen-3, and Pika — particularly in human motion quality and temporal consistency. The API interface provided by the Creative Lab improved output over the consumer product, but did not close this gap. This context matters for interpreting the limitations documented here: some are model-specific and may not generalize to other systems.
+      </p>
+
+      <h3>Societal Implications — Disinformation and the Credibility Threshold</h3>
+
+      <p>
+        The most significant finding of this research is not aesthetic but political. Experiment III demonstrates that it is now possible to generate video footage of <strong>physically impossible events that appears visually credible</strong> — not because it is indistinguishable from documentary footage, but because the viewer's perceptual system has no established reference against which to evaluate it.
+      </p>
+
+      <p>
+        A warped highway with normal traffic, a giant fish moving through a city, computers powering on in the snow: none of these could be fabricated by traditional CGI on a student budget. They now can be. The next generation of these tools will generate plausible human faces and bodies within such scenes. At that point, the classical markers of AI-generated content — unstable faces, glitching hands, anachronistic scene changes — will no longer be reliable.
+      </p>
+
+      <p>
+        The implications for military propaganda, political influence operations, and social media manipulation are direct. Sora 2's content moderation system blocked the generation of Drake's likeness — a meaningful constraint in the celebrity protection context. But the same guardrails are not uniformly applicable to political figures, anonymous crowds, or events without a registered "protected person." The tools available to a research student in a university lab in 2025 could, in the hands of a state actor or well-funded organization, produce material designed to shift public opinion at scale.
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">Critical observation</div>
+        <p>The credibility of AI-generated video is currently highest precisely where the content is most impossible. As these tools improve their human figure synthesis, the threshold between credible and fabricated will collapse — not gradually, but suddenly. The current "imperfect" phase is a window; the field has limited time to develop detection infrastructure before it closes.</p>
+      </div>
+    </section>
+
+    <!-- 07 CONCLUSION -->
+    <section id="conclusion">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Conclusion</h2>
+      </div>
+
+      <p>
+        These three experiments map a coherent trajectory in the creative use of Sora 2. Beginning with pure text-based prompting — the most direct and most limited approach — they move through a pipeline that takes personal, subjective material (dream recordings) as input, and arrive at an image-guided methodology that produces the most visually convincing results by deliberately departing from realism.
+      </p>
+
+      <p>
+        Several conclusions stand out. First, <strong>prompt structure matters more than prompt length</strong>: decomposing a scene into targeted, constrained instructions consistently outperforms comprehensive single prompts. Second, <strong>image references anchor generation in ways that text cannot</strong>: a strong reference image transmits atmospheric, compositional, and tonal information that would require thousands of words to approximate. Third, <strong>negative constraints are as important as positive descriptions</strong>: telling Sora 2 what not to do — no cuts, no new objects, no deformation — is often what separates a controlled output from a chaotic one.
+      </p>
+
+      <p>
+        The deeper conclusion is about limits and possibilities. Sora 2 is currently a better tool for animating the surreal than for reproducing the real. Its failure mode — unstable human figures — is precisely the failure that would matter most in a disinformation context. The current moment is therefore a transitional one: the tools are not yet dangerous in their most obvious application, but the trajectory is clear. Understanding these tools, their mechanics, their guardrails, and their blind spots is no longer optional for anyone working in media, communication, or the arts.
+      </p>
+    </section>
+
+    <!-- 08 APPENDIX -->
+    <section id="appendix">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2>Appendix</h2>
+      </div>
+
+      <h3>A — Transcription Pipeline (main.py)</h3>
+      <p>
+        The following Python script was used to batch-transcribe voice memos into text using OpenAI's <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em;background:#eee;padding:0.1em 0.4em;border-radius:3px;">gpt-4o-transcribe</code> model. It was developed with the assistance of ChatGPT as part of the Experiment II pipeline.
+      </p>
+
+      <div class="code-block">
+        <pre><span class="code-cm">#!/usr/bin/env python3</span>
+<span class="code-kw">import</span> os
+<span class="code-kw">import</span> sys
+<span class="code-kw">from</span> pathlib <span class="code-kw">import</span> Path
+<span class="code-kw">from</span> openai <span class="code-kw">import</span> OpenAI
+
+SUPPORTED_EXTS = {
+    <span class="code-str">".m4a"</span>, <span class="code-str">".mp3"</span>, <span class="code-str">".wav"</span>, <span class="code-str">".webm"</span>, <span class="code-str">".mp4"</span>,
+    <span class="code-str">".mpeg"</span>, <span class="code-str">".mpga"</span>, <span class="code-str">".flac"</span>, <span class="code-str">".ogg"</span>
+}
+MAX_SIZE_MB = <span class="code-num">25</span>
+
+<span class="code-kw">def</span> <span class="code-fn">human_mb</span>(num_bytes: int) -> float:
+    <span class="code-kw">return</span> num_bytes / (<span class="code-num">1024</span> * <span class="code-num">1024</span>)
+
+<span class="code-kw">def</span> <span class="code-fn">main</span>():
+    <span class="code-kw">if</span> len(sys.argv) < <span class="code-num">2</span>:
+        <span class="code-fn">print</span>(<span class="code-str">"Usage: python3 transcribe_batch.py /path/to/audio_folder"</span>)
+        sys.<span class="code-fn">exit</span>(<span class="code-num">1</span>)
+
+    api_key = os.<span class="code-fn">getenv</span>(<span class="code-str">"OPENAI_API_KEY"</span>)
+    <span class="code-kw">if not</span> api_key:
+        <span class="code-fn">print</span>(<span class="code-str">"Error: OPENAI_API_KEY environment variable not set."</span>)
+        sys.<span class="code-fn">exit</span>(<span class="code-num">1</span>)
+
+    input_dir = Path(sys.argv[<span class="code-num">1</span>]).<span class="code-fn">expanduser</span>().<span class="code-fn">resolve</span>()
+    output_dir = input_dir / <span class="code-str">"transcriptions"</span>
+    output_dir.<span class="code-fn">mkdir</span>(exist_ok=<span class="code-kw">True</span>)
+
+    client = <span class="code-fn">OpenAI</span>(api_key=api_key)
+
+    audio_files = <span class="code-fn">sorted</span>(
+        p <span class="code-kw">for</span> p <span class="code-kw">in</span> input_dir.<span class="code-fn">iterdir</span>()
+        <span class="code-kw">if</span> p.<span class="code-fn">is_file</span>() <span class="code-kw">and</span> p.suffix.<span class="code-fn">lower</span>() <span class="code-kw">in</span> SUPPORTED_EXTS
+    )
+
+    <span class="code-kw">for</span> i, audio_path <span class="code-kw">in</span> <span class="code-fn">enumerate</span>(audio_files, start=<span class="code-num">1</span>):
+        size_mb = <span class="code-fn">human_mb</span>(audio_path.stat().st_size)
+        out_path = output_dir / f<span class="code-str">"{audio_path.stem}.txt"</span>
+
+        <span class="code-kw">if</span> size_mb > MAX_SIZE_MB:
+            <span class="code-kw">continue</span>  <span class="code-cm"># skip files over 25 MB API limit</span>
+
+        <span class="code-kw">if</span> out_path.<span class="code-fn">exists</span>():
+            <span class="code-kw">continue</span>  <span class="code-cm"># already transcribed</span>
+
+        <span class="code-kw">with</span> <span class="code-fn">open</span>(audio_path, <span class="code-str">"rb"</span>) <span class="code-kw">as</span> f:
+            transcription = client.audio.transcriptions.<span class="code-fn">create</span>(
+                model=<span class="code-str">"gpt-4o-transcribe"</span>,
+                file=f,
+                response_format=<span class="code-str">"text"</span>,
+                prompt=(
+                    <span class="code-str">"Faithful transcription in French of a voice memo describing a dream. "</span>
+                    <span class="code-str">"Preserve strange imagery, proper nouns, natural punctuation, "</span>
+                    <span class="code-str">"and hesitations meaningful to the content."</span>
+                ),
+            )
+
+        <span class="code-kw">if</span> <span class="code-fn">isinstance</span>(transcription, str):
+            text = transcription.<span class="code-fn">strip</span>()
+        <span class="code-kw">else</span>:
+            text = <span class="code-fn">getattr</span>(transcription, <span class="code-str">"text"</span>, <span class="code-fn">str</span>(transcription)).<span class="code-fn">strip</span>()
+
+        out_path.<span class="code-fn">write_text</span>(text + <span class="code-str">"\n"</span>, encoding=<span class="code-str">"utf-8"</span>)
+
+<span class="code-kw">if</span> __name__ == <span class="code-str">"__main__"</span>:
+    <span class="code-fn">main</span>()</pre>
+      </div>
+
+      <h3>B — Dream-to-Prompt Translation Schema</h3>
+      <p>The following schema was applied to each voice transcription to produce Sora-ready prompts:</p>
+      <div class="prompt-block">
+        <div class="prompt-label">Translation schema (applied via ChatGPT)</div>
+        <pre>Given a cleaned dream transcription, produce:
+1. Visual summary (3 lines max): what is seen / what is strange / dominant emotion
+2. Scene sheet: subject · setting · action · transformation · mood · visual style · camera · light · palette · audio
+3. Simple Sora prompt: one strong scene, few elements, clear central action
+4. Cinematic Sora prompt: detailed setting, emotional texture, camera movement, light, rhythm, sound
+5. 3-shot storyboard (if the dream contains multiple distinct moments):
+   — Shot 1: setup
+   — Shot 2: shift / strange element
+   — Shot 3: peak moment or final emotion
+
+Rules:
+- Translate abstractions into visible equivalents ("deep nostalgia" → "empty childhood bedroom at sunset, dust in the light")
+- One clip = one strong moment
+- Always specify camera movement and audio
+- Do not add psychological interpretation</pre>
+      </div>
+
+      <h3>C — Prompt Architecture (Experiment III)</h3>
+      <div class="prompt-block">
+        <div class="prompt-label">Reusable template for image-guided surrealist generation</div>
+        <pre>Use the uploaded image as the main visual reference and preserve the original composition, lighting, and atmosphere.
+
+[Clear scene description — lock Sora's reading of the image]
+
+Camera:
+[fixed / very subtle drift / no cuts / no pan / no zoom]
+
+Motion:
+[list: who/what moves · at what speed · in what way · with what intensity]
+
+Style:
+[aesthetic keywords: surreal realism · dreamlike · eerie · liminal · cinematic · uncanny]
+
+Lighting:
+[light type and quality]
+
+Mood:
+[emotional atmosphere]
+
+Important:
+preserve composition · no cuts · no new objects · no deformation · no camera shake · [scene-specific prohibitions]</pre>
+      </div>
+    </section>
+
+    <footer>
+      <p>Arthur Gillier — OpenAI Creative Lab — Master 1 CEN, Paris 8 University — 2025–2026</p>
+      <p style="margin-top:0.4rem;">Supervisors: Rosa Cinelli, Everardo Reyes (Paris 8) · Souki Mansoor (OpenAI)</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Active sidebar link on scroll
+  const sections = document.querySelectorAll('section[id], div[id="cover"]');
+  const navLinks = document.querySelectorAll('.sidebar nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
